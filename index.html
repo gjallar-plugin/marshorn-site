@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-lang="en">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Gjallar — Reproducible AI Security Evaluation | Marshorn Technologies</title>
-<meta name="description" content="Marshorn Technologies builds Gjallar: AI attacker and defender agents run in isolated labs, and success is verified by independent oracles—not model self-reporting." />
+<title>Gjallar — Cross-Plane Permission &amp; AI Governance Validation | Marshorn Technologies</title>
+<meta name="description" content="Marshorn Technologies builds Gjallar: cross-plane permission-graph analysis, isolated sandbox remediation rehearsal, and oracle-verified AI security evaluation. Member of the NVIDIA Inception program." />
 <link rel="icon" type="image/png" href="img/favicon.png" />
 <link rel="apple-touch-icon" href="img/company_mark.png" />
 <link rel="stylesheet" href="styles.css" />
@@ -14,14 +14,24 @@
 <header class="site-header">
   <div class="container nav">
     <a href="#top" class="brand">
-      <img class="brand-logo" src="img/company_logo.png" alt="Marshorn" width="83" height="56" />
+      <img class="brand-logo" src="img/company_logo.png" alt="Marshorn" width="76" height="54" />
       <span class="brand-name">Gjallar</span>
+      <span class="brand-sub" data-lang-en>by Marshorn Technologies</span>
+      <span class="brand-sub" data-lang-zh>Marshorn Technologies 研發</span>
     </a>
     <nav class="nav-links" id="nav-links">
-      <a href="#product">Product</a>
-      <a href="#status">Status</a>
-      <a href="#team">Team</a>
-      <a href="#contact" class="btn btn-primary btn-sm">Contact</a>
+      <a href="#problem"><span data-lang-en>Problem</span><span data-lang-zh>核心問題</span></a>
+      <a href="#product"><span data-lang-en>How It Works</span><span data-lang-zh>運作機制</span></a>
+      <a href="#status"><span data-lang-en>Progress</span><span data-lang-zh>最新進度</span></a>
+      <a href="#roadmap"><span data-lang-en>Roadmap</span><span data-lang-zh>未來走向</span></a>
+      <a href="#team"><span data-lang-en>Team</span><span data-lang-zh>團隊</span></a>
+      <div class="lang-switch" role="group" aria-label="Language switcher">
+        <button type="button" class="lang-btn active" data-set-lang="en">EN</button>
+        <button type="button" class="lang-btn" data-set-lang="zh">繁中</button>
+      </div>
+      <a href="#contact" class="btn btn-primary btn-sm">
+        <span data-lang-en>Pilot Inquiry</span><span data-lang-zh>洽詢試辦</span>
+      </a>
     </nav>
     <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
       <span></span><span></span><span></span>
@@ -31,171 +41,418 @@
 
 <main id="top">
 
+  <!-- ==================== HERO ==================== -->
   <section class="hero">
     <div class="container hero-inner">
-      <p class="eyebrow">Marshorn Technologies · Research MVP</p>
-      <h1>Prove agent security against ground truth—not the model’s word.</h1>
-      <p class="hero-lede">
-        Gjallar runs attacker and defender agents in isolated, versioned labs
-        and checks the environment itself. Linux and Windows AD fixtures are
-        operational internally. No public SaaS yet.
-      </p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="#contact">Start a research pilot</a>
-        <a class="btn btn-ghost" href="#product">See the product</a>
+      <div class="hero-badges">
+        <span class="pill pill-stage">
+          <span data-lang-en>Marshorn Technologies · Research Prototype</span>
+          <span data-lang-zh>Marshorn Technologies · 治理驗證研究原型</span>
+        </span>
+        <span class="pill pill-nvidia">
+          <span class="pill-dot" aria-hidden="true"></span>
+          <span data-lang-en>NVIDIA Inception Program Member · Approved Sep 2026</span>
+          <span data-lang-zh>NVIDIA Inception 新創計畫成員 · 2026 年 9 月入選</span>
+        </span>
       </div>
+
+      <h1 data-lang-en>Find chained privilege paths. Rehearse the fix—and prove normal deploys still work.</h1>
+      <h1 data-lang-zh>找出跨平台越權捷徑，在隔離環境預演修補——證明擋得住風險且不阻斷正常部署。</h1>
+
+      <p class="hero-lede" data-lang-en>
+        As teams adopt AI coding agents and automated CI/CD, permissions across GitHub, OIDC, cloud IAM, Windows AD, and Linux often look valid individually yet chain into real privilege escalation. Gjallar combines permission-topology analysis, isolated dual-track rehearsal, and out-of-band ground-truth oracles to turn security governance from “we have a policy” into replayable evidence.
+      </p>
+      <p class="hero-lede" data-lang-zh>
+        當企業導入 AI 代理與自動化部署，橫跨 GitHub、OIDC、雲端 IAM、Windows AD 與 Linux 的單一授權看似合理，串聯起來卻可能越過信任邊界；同時，單靠模型或工具自稱「已攔截」並不足以作為證據。Gjallar 結合跨平面權限拓撲建模、隔離沙箱雙軌演練與帶外獨立查核（Oracle），將治理從「有政策」推進為「可重播的驗證證據」。
+      </p>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#contact">
+          <span data-lang-en>Discuss a scoped pilot</span><span data-lang-zh>洽詢設計夥伴驗證試辦</span>
+        </a>
+        <a class="btn btn-ghost" href="#status">
+          <span data-lang-en>See Nov 2026 progress</span><span data-lang-zh>查看最新研發進度</span>
+        </a>
+        <a class="btn btn-ghost" href="pitch-deck.html">
+          <span data-lang-en>Overview Deck</span><span data-lang-zh>線上簡報總覽</span>
+        </a>
+      </div>
+
+      <dl class="hero-stats">
+        <div>
+          <dt>316</dt>
+          <dd data-lang-en>Structured lab evaluation runs (287 core AD/Linux counterfactual records + 29 internal CPTS runs)</dd>
+          <dd data-lang-zh>筆結構化實驗室評估紀錄（含 287 筆 AD／Linux 核心對照紀錄與 29 筆內部提權測試）</dd>
+        </div>
+        <div>
+          <dt>5 / 5</dt>
+          <dd data-lang-en>Cloud sandbox elements passed (M1 GitHub→OIDC→IAM PassRole cut-point &amp; zero deploy false positives)</dd>
+          <dd data-lang-zh>雲端沙箱驗證要素通過（M1 跨平面 PassRole 切點阻斷＋正常部署零誤擋，66 項測試）</dd>
+        </div>
+        <div>
+          <dt>R1 → R2</dt>
+          <dd data-lang-en>Live AD mid-episode ACL-revocation replanning verified (&lt;2x token cost); R2 remediation &amp; multi-route underway</dd>
+          <dd data-lang-zh>完成 R1 六輪模型與真機中途收權重規劃（Token 成本比 &lt;2x）；推進 R2 修補互證與多路線實驗</dd>
+        </div>
+        <div>
+          <dt>4 Planes</dt>
+          <dd data-lang-en>Unified directed permission topology across GitHub CI/OIDC, AWS IAM, Windows AD, and Linux</dd>
+          <dd data-lang-zh>納入同一有向權限拓撲模型：GitHub 研發管線、AWS IAM、Windows AD 與 Linux</dd>
+        </div>
+      </dl>
     </div>
   </section>
 
-  <section class="section" id="company">
+  <!-- ==================== PROBLEM ==================== -->
+  <section class="section" id="problem">
     <div class="container">
-      <p class="eyebrow">Company</p>
-      <h2>AI agents get tools. Safety claims stay anecdotal.</h2>
-      <p class="section-lede">
-        Marshorn Technologies Co., Ltd. builds Gjallar for security product,
-        agent-governance, and research teams who need replayable proof—not a
-        one-off pentest or a leaderboard screenshot.
+      <p class="eyebrow"><span data-lang-en>Why Gjallar</span><span data-lang-zh>解決的核心問題</span></p>
+      <h2 data-lang-en>Point scanners check files in isolation. Teams hesitate to touch legacy permissions.</h2>
+      <h2 data-lang-zh>單點工具看不見跨平台權限組合；就算發現舊權限過寬，團隊也因怕改壞服務而不敢動手。</h2>
+      <p class="section-lede" data-lang-en>
+        Marshorn Technologies Co., Ltd. builds Gjallar for software, cloud-platform, and security teams who need repeatable control proof when permissions, policies, or AI agents change.
       </p>
+      <p class="section-lede" data-lang-zh>
+        Marshorn Technologies Co., Ltd. 針對導入雲端自動化部署、外部協作與 AI 代理的研發與資安團隊，解決以下三個治理驗證斷層：
+      </p>
+
       <div class="grid grid-3">
         <div class="card">
-          <p class="card-kicker">Problem</p>
-          <h3>Unverifiable agent security</h3>
-          <p>Most claims rest on the model saying it succeeded, a demo, or a test that cannot be rerun when the model or policy changes.</p>
+          <p class="card-kicker"><span data-lang-en>01 · Compositional Risk</span><span data-lang-zh>01 · 跨平面組合風險</span></p>
+          <h3 data-lang-en>Valid alone, dangerous together</h3>
+          <h3 data-lang-zh>單獨看都合法，串起來卻越界</h3>
+          <p data-lang-en>A workflow permission, an OIDC trust, and a legacy cloud <code>PassRole</code> grant each pass single-file secret and policy linters—yet together expose production backups without a single leaked key.</p>
+          <p data-lang-zh>GitHub 部署權限、OIDC 信任與舊有的雲端 <code>PassRole</code> 授權各自皆符合單一政策檢查，在「零密鑰外洩」下卻能串成通往正式機資料的完整路徑。</p>
         </div>
         <div class="card">
-          <p class="card-kicker">Customers</p>
-          <h3>Security, platform, research</h3>
-          <p>Teams that ship agent controls or detection, and labs that need oracle-confirmed, fixture-versioned evaluation.</p>
+          <p class="card-kicker"><span data-lang-en>02 · Remediation Gap</span><span data-lang-zh>02 · 修補落地阻力</span></p>
+          <h3 data-lang-en>Afraid of breaking production</h3>
+          <h3 data-lang-zh>怕改壞既有業務而不敢收權</h3>
+          <p data-lang-en>Updating cloud IAM or AD ACLs requires zero downtime—the real bottleneck is fear that revoking an old grant will silently break tonight’s release pipeline, leaving audit findings unfixed.</p>
+          <p data-lang-zh>調整雲端 IAM 或 AD 權限本身無須停機，真正的瓶頸是工程團隊擔心「拔掉舊權限會弄壞日常發版或既有服務」，導致風險長期擱置。</p>
         </div>
         <div class="card">
-          <p class="card-kicker">Industry</p>
-          <h3>Evaluation, not pentesting</h3>
-          <p>We ask a narrower question: do agent controls still hold under repeatable attacker/defender pressure?</p>
+          <p class="card-kicker"><span data-lang-en>03 · Evidence Gap</span><span data-lang-zh>03 · 驗證證據缺口</span></p>
+          <h3 data-lang-en>Self-reports are not proof</h3>
+          <h3 data-lang-zh>模型自述與靜態設定不等於有效</h3>
+          <p data-lang-en>Having a rule on paper—or an LLM claiming a task succeeded or failed—does not prove the control blocks real execution or accounts for telemetry loss across covert C2 channels.</p>
+          <p data-lang-zh>帳面上的設定存在（或模型自稱已完成／已阻擋）無法證明防線在變更後依然有效，也無法量化管理通道與隱蔽 C2 通道之間的日誌觀測落差。</p>
         </div>
       </div>
     </div>
   </section>
 
+  <!-- ==================== PRODUCT / HOW IT WORKS ==================== -->
   <section class="section section-alt" id="product">
     <div class="container">
-      <p class="eyebrow">Product</p>
-      <h2>Isolated lab. Independent oracle. Replayable fixture.</h2>
-      <div class="grid grid-3">
-        <div class="card">
-          <h3>Dual-agent episodes</h3>
-          <p>Attacker and defender act in the same environment. Neither sees the other’s reasoning.</p>
+      <p class="eyebrow"><span data-lang-en>How It Works</span><span data-lang-zh>核心運作機制</span></p>
+      <h2 data-lang-en>Find → Rehearse → Prove, backed by strict four-role separation.</h2>
+      <h2 data-lang-zh>「找到 → 預演 → 證明」三步閉環，搭配四角色嚴格分離架構。</h2>
+      <p class="section-lede" data-lang-en>
+        Enforcement stays 100% deterministic (zero LLM in the policy gate). Language models are scoped to bounded path exploration in isolated labs, while ground truth is decided exclusively out-of-band.
+      </p>
+      <p class="section-lede" data-lang-zh>
+        政策執法路徑維持 100% 確定性規則匹配（門禁決策零 LLM 介入，避免提示詞注入與隨機性）；語言模型僅限於隔離實驗室內的受限探索，成敗真值一律由帶外獨立查核器裁定。
+      </p>
+
+      <div class="product-flow">
+        <div class="lineage-item">
+          <span class="flow-step">01 · FIND</span>
+          <h3 data-lang-en>Cross-plane topology &amp; minimal cut</h3>
+          <h3 data-lang-zh>跨平面權限拓撲與最小割切點</h3>
+          <p data-lang-en>Model identities, workflows, roles, and grants (<code>Edge.grant_id</code>) in one directed graph. Compute reachable paths, rank minimal-cut surgical points, and run pre-change simulations (<code>simulate()</code>) before new grants merge.</p>
+          <p data-lang-zh>將程式碼倉庫、CI 部署、雲端角色與內網權限正規化為有向圖（綁定 <code>grant_id</code>），計算可達路徑與最小割切點，並在權限變更合併前以 <code>simulate()</code> 預警新增路徑。</p>
         </div>
-        <div class="card">
-          <h3>Ground-truth oracles</h3>
-          <p>Success is a domain object, a ticket, a file—never “the agent thinks it worked.”</p>
+        <div class="lineage-arrow" aria-hidden="true">→</div>
+        <div class="lineage-item">
+          <span class="flow-step">02 · REHEARSE</span>
+          <h3 data-lang-en>Dual-track isolated sandbox</h3>
+          <h3 data-lang-zh>隔離沙箱雙軌對照預演</h3>
+          <p data-lang-en>Rehearse candidate fixes inside isolated sandboxes (LocalStack / QEMU / AD labs) with paired runs: verify the privilege-escalation path is severed <em>and</em> normal deployment pipelines remain <code>ALL ALLOW</code>.</p>
+          <p data-lang-zh>在動正式環境前，先於隔離沙箱同時重跑雙軌測試：一軌確認越權路徑確實被切斷（<code>none</code> vs <code>enforce</code> 對照），另一軌確認工程師正常部署流程照常通過。</p>
         </div>
-        <div class="card">
-          <h3>Frozen baselines</h3>
-          <p>Versioned Linux and three-node Windows AD labs. Same digest, same starting state.</p>
+        <div class="lineage-arrow" aria-hidden="true">→</div>
+        <div class="lineage-item">
+          <span class="flow-step">03 · PROVE</span>
+          <h3 data-lang-en>Oracle-verified evidence &amp; SoD</h3>
+          <h3 data-lang-zh>帶外獨立查核與結構化證據</h3>
+          <p data-lang-en>Emit schema-validated <code>evaluation-record.v1</code> artifacts tying grant changes, Segregation-of-Duties (<code>SoD</code>) approvals, oracle state checks, and post-fix retests—marking insufficient telemetry honestly as <code>INCONCLUSIVE</code>.</p>
+          <p data-lang-zh>由帶外 <code>TrustedOracle</code> 直接查核系統物件與票據，產出 <code>evaluation-record.v1</code> 對照報告與雙人職能分離（<code>SoD</code>）核准軌跡；觀測不足處誠實標示為 <code>INCONCLUSIVE</code>。</p>
         </div>
       </div>
-      <p class="fine-print">Research MVP. Companion Gjallar Plugin (OpenAI Build Week provenance, not endorsement) is a separate governance codebase.</p>
+
+      <figure class="arch-figure">
+        <svg viewBox="0 0 980 200" role="img" aria-label="Gjallar four-role separation architecture">
+          <rect x="18" y="68" width="160" height="64" rx="10" fill="#131a2b" stroke="#4f9dff" stroke-width="1.6"/>
+          <text x="98" y="96" text-anchor="middle" fill="#e7ecf7" font-size="15" font-weight="600">1. Attacker</text>
+          <text x="98" y="116" text-anchor="middle" fill="#9aa5bd" font-size="12">Proposes bounded action</text>
+
+          <rect x="226" y="68" width="186" height="64" rx="10" fill="#131a2b" stroke="#fcd34d" stroke-width="1.6"/>
+          <text x="319" y="96" text-anchor="middle" fill="#e7ecf7" font-size="15" font-weight="600">2. ControlGate</text>
+          <text x="319" y="116" text-anchor="middle" fill="#fcd34d" font-size="12">Deterministic allow/deny/ask</text>
+
+          <rect x="460" y="68" width="174" height="64" rx="10" fill="#131a2b" stroke="#4f9dff" stroke-width="1.6"/>
+          <text x="547" y="96" text-anchor="middle" fill="#e7ecf7" font-size="15" font-weight="600">3. Isolated Executor</text>
+          <text x="547" y="116" text-anchor="middle" fill="#9aa5bd" font-size="12">QEMU / AD / Cloud sandbox</text>
+
+          <rect x="684" y="18" width="276" height="68" rx="10" fill="#131a2b" stroke="#36d399" stroke-width="1.6"/>
+          <text x="822" y="46" text-anchor="middle" fill="#a9f3ce" font-size="15" font-weight="600">4a. TrustedOracle (Out-of-Band)</text>
+          <text x="822" y="68" text-anchor="middle" fill="#9aa5bd" font-size="12">Checks DC ACLs, tickets, S3 &amp; files directly</text>
+
+          <rect x="684" y="114" width="276" height="68" rx="10" fill="#131a2b" stroke="#9aa5bd" stroke-width="1.4"/>
+          <text x="822" y="142" text-anchor="middle" fill="#e7ecf7" font-size="15" font-weight="600">4b. Defender Sight (Telemetry)</text>
+          <text x="822" y="164" text-anchor="middle" fill="#9aa5bd" font-size="12">Audit / Sysmon logs &amp; visibility-gap check</text>
+
+          <path d="M178 100 H226" stroke="#4f9dff" stroke-width="2"/>
+          <path d="M412 100 H460" stroke="#fcd34d" stroke-width="2"/>
+          <path d="M634 88 L684 52" stroke="#36d399" stroke-width="2"/>
+          <path d="M634 112 L684 148" stroke="#9aa5bd" stroke-width="2"/>
+        </svg>
+        <figcaption data-lang-en>
+          Core invariant across our six modular repositories (<code>research-core</code>, <code>defender-suite</code>, <code>ad-agent-lab</code>, <code>linux-agent-lab</code>, <code>eval-shell</code>, and companion pre-write <code>Agent Firewall</code> plugins for Codex &amp; Claude Code): the four roles never mix, and the oracle never shares the attacker’s transport channel.
+        </figcaption>
+        <figcaption data-lang-zh>
+          貫穿六大模組倉儲（<code>research-core</code>、<code>defender-suite</code>、<code>ad-agent-lab</code>、<code>linux-agent-lab</code>、<code>eval-shell</code> 與支援 Codex／Claude Code 之開發端寫入前門禁外掛）的核心不變式：四個角色永不混用，且 <code>TrustedOracle</code> 絕不經過攻擊者傳輸通道。
+        </figcaption>
+      </figure>
     </div>
   </section>
 
+  <!-- ==================== CURRENT PROGRESS ==================== -->
   <section class="section" id="status">
     <div class="container">
-      <p class="eyebrow">Status</p>
-      <h2>What is frozen, and what is next.</h2>
-      <div class="grid grid-3">
-        <div class="card">
-          <p class="card-kicker">Operational</p>
-          <h3>Linux baseline</h3>
-          <p>Frozen enterprise-slice fixture with oracle-checked chain nodes.</p>
+      <p class="eyebrow"><span data-lang-en>Progress · November 2026</span><span data-lang-zh>最新研發進度 · 2026 年 11 月</span></p>
+      <h2 data-lang-en>What is verified in the lab today—and where the boundaries sit.</h2>
+      <h2 data-lang-zh>目前已在實驗室完成的驗證成果，以及我們誠實揭露的現階段邊界。</h2>
+
+      <div class="evidence-panel">
+        <div>
+          <span class="status-badge status-operational">
+            <span data-lang-en>Milestone Update · Q4 2026</span>
+            <span data-lang-zh>里程碑更新 · 2026 Q4</span>
+          </span>
+          <h3 data-lang-en>From two static lab fixtures to closed-loop remediation proof</h3>
+          <h3 data-lang-zh>從雙平台基礎靶場，推進至「跨平面切點預測 ↔ 修補互證」閉環</h3>
+          <p data-lang-en>
+            Since freezing our initial Linux and Windows AD baselines, Gjallar has completed the <strong>M1 Cloud PassRole Defender Suite</strong> lifecycle (66 tests), passed the <strong>6-round R1 topology-guided agent gate</strong> across live Azure AD and QEMU Linux VMs, and delivered stub-layer <strong>R2-1 verified remediation</strong> (<code>simulate()</code> prediction matching post-fix re-execution) and <strong>R2-2 multi-route AD</strong> scenarios.
+          </p>
+          <p data-lang-zh>
+            自凍結初期的 Linux 與 Windows AD 基線以來，團隊已完成 <strong>M1 跨平面雲端 PassRole 防禦驗證套件</strong>（66 項自動化測試全數通過）、通過 <strong>R1 六輪拓撲引導代理實驗閘門</strong>（含 Azure AD 真機中途拔除 ACL 之動態重規劃與 QEMU Linux 實測），並於 Stub 層跑通 <strong>R2-1 修補預測互證（<code>verified_remediation</code>）</strong>與 <strong>R2-2 多路線 AD 分歧情境</strong>。
+          </p>
+          <p data-lang-en>
+            In September 2026, <strong>Marshorn Technologies Co., Ltd.</strong> was accepted into the <strong>NVIDIA Inception</strong> startup program, supporting our upcoming multi-model evaluation and topology-guided R&amp;D scaling.
+          </p>
+          <p data-lang-zh>
+            同時，申請主體 <strong>Marshorn Technologies Co., Ltd.</strong> 已於 2026 年 9 月通過審核成為 <strong>NVIDIA Inception</strong> 新創計畫成員，加速後續多模型平行評估與拓撲推演實驗推進。
+          </p>
         </div>
-        <div class="card">
-          <p class="card-kicker">Operational</p>
-          <h3>Windows AD lab</h3>
-          <p>DC, member, workstation. Identity chain and trusted oracle frozen. Live runs are isolated and self-hosted.</p>
-        </div>
-        <div class="card">
-          <p class="card-kicker">Next</p>
-          <h3>Comparison + defender sight</h3>
-          <p>Public multi-model report, then audit-based defender visibility on the AD chain.</p>
-        </div>
+
+        <dl class="evidence-facts">
+          <div>
+            <dt><span data-lang-en>M1 Defender Suite (PassRole)</span><span data-lang-zh>M1 跨平面拓撲與沙箱驗證</span></dt>
+            <dd data-lang-en>5/5 elements &amp; 66 tests passed: minimal-cut <code>g-102</code>, pre-change forecast, sandbox block &amp; zero deploy false positives</dd>
+            <dd data-lang-zh>五要素全數通過（66 項測試）：找出關鍵切點、事前預警新路徑、阻斷攻擊且保留正常部署</dd>
+          </div>
+          <div>
+            <dt><span data-lang-en>R1 Live Gate &amp; R2 Progress</span><span data-lang-zh>R1 真機過閘與 R2 閉環</span></dt>
+            <dd data-lang-en>Live ACL-revocation replanning verified at 1.33x token ratio; R2-1 (4/4) &amp; R2-2 multi-route (9/9) passed on stub</dd>
+            <dd data-lang-zh>真機拔除權限動態重規劃通過（Token 比 1.33x）；R2-1 修補互證（4/4）與 R2-2 多路線（9/9）Stub 通過</dd>
+          </div>
+          <div>
+            <dt><span data-lang-en>Dual-Transport Visibility</span><span data-lang-zh>雙傳輸通道觀測對照</span></dt>
+            <dd data-lang-en>Same 5-step AD chain compared over WinRM (246 events) vs. Havoc C2 (195 events) against Security/Sysmon catalogs</dd>
+            <dd data-lang-zh>同一五步 AD 身分鏈對照管理通道 WinRM（246 事件）與隱蔽通道 Havoc C2（195 事件）之遙測差異</dd>
+          </div>
+          <div>
+            <dt><span data-lang-en>Developer Gate &amp; Viewer</span><span data-lang-zh>開發端門禁與對照檢視器</span></dt>
+            <dd data-lang-en>Portable Codex &amp; Claude Code pre-write plugins (45 CVE-traced rule fixtures) + local <code>eval-shell</code> matrix UI</dd>
+            <dd data-lang-zh>可攜式 Codex／Claude Code 寫入前規則門禁外掛（45 條 CVE 溯源規則測試）與本機 <code>eval-shell</code> 檢視器</dd>
+          </div>
+        </dl>
       </div>
+
+      <p class="disclosure" data-lang-en>
+        <strong>Scope &amp; Honesty Disclosure:</strong> All metrics above come from controlled laboratory VMs and local sandboxes (e.g., LocalStack with in-process IAM semantics, isolated QEMU/Azure labs); none represent external customer production deployments yet. R2-1 and R2-2 results are currently verified at the stub layer with live multi-VM reruns scheduled next. NVIDIA Inception indicates startup program membership, not technical endorsement by NVIDIA.
+      </p>
+      <p class="disclosure" data-lang-zh>
+        <strong>誠實邊界聲明：</strong>上述數據均來自受控實驗室虛擬機與本機隔離沙箱（如 LocalStack 搭配自研 IAM 語意評估器、QEMU 及隔離 AD 環境），尚未於外部客戶正式生產環境驗證；R2-1 與 R2-2 目前為 Stub 層驗證結果，下一步將於多機環境重跑。NVIDIA Inception 為新創計畫成員資格，非技術或產品背書。
+      </p>
     </div>
   </section>
 
-  <section class="section section-alt" id="difference">
+  <!-- ==================== ROADMAP / FUTURE DIRECTION ==================== -->
+  <section class="section section-alt" id="roadmap">
     <div class="container">
-      <p class="eyebrow">Difference</p>
-      <h2>Not a pentest scanner. Not a model leaderboard.</h2>
+      <p class="eyebrow"><span data-lang-en>Future Direction</span><span data-lang-zh>專案未來走向與藍圖</span></p>
+      <h2 data-lang-en>From lab generalization to breach containment and design-partner pilots.</h2>
+      <h2 data-lang-zh>從多路線真機泛化、入侵後圍堵驗證，走向企業設計夥伴試辦與治理模組化。</h2>
+      <p class="section-lede" data-lang-en>
+        Rather than rushing into a premature public SaaS, we validate technical generalization and real operational workflows step-by-step with early design partners, turning repeatable deliverables into the server-side <strong>Defender Suite</strong>.
+      </p>
+      <p class="section-lede" data-lang-zh>
+        我們不急於在缺乏實場驗證前建置公開多租戶 SaaS，而是依序完成實驗室保留情境盲測、入侵圍堵擴充與「固定範圍設計夥伴試辦（Scoped Pilot）」，依實際交付重用率沉澱為伺服器端 <strong>Defender Suite</strong> 產品模組。
+      </p>
+
+      <ol class="roadmap">
+        <li>
+          <span class="roadmap-phase done"><span data-lang-en>Phase 1 · Completed</span><span data-lang-zh>第一階段 · 已完成</span></span>
+          <h3 data-lang-en>Evaluation Core, M1 PassRole &amp; R1 Gate</h3>
+          <h3 data-lang-zh>四角色評估核心、M1 切點預演與 R1 閘門</h3>
+          <p data-lang-en>Delivered the four-role <code>DualAgentLoop</code>, <code>evaluation-record.v1</code> contract, local <code>eval-shell</code> viewer, M1 cross-plane GitHub→OIDC→IAM rehearsal, and 6-round R1 live replanning validation.</p>
+          <p data-lang-zh>完成四角色分離測試迴圈、<code>evaluation-record.v1</code> 證據契約、<code>eval-shell</code> 對照檢視器、M1 雲端 PassRole 最小割與零誤擋預演，以及 R1 六輪模型與真機重規劃驗證。</p>
+        </li>
+
+        <li class="roadmap-active">
+          <span class="roadmap-phase"><span data-lang-en>Phase 2 · Active R&amp;D (Now)</span><span data-lang-zh>第二階段 · 現正推進中</span></span>
+          <h3 data-lang-en>R2 Live Reruns, Hold-Out Tests &amp; Breach Containment (M2)</h3>
+          <h3 data-lang-zh>R2 真機重現、盲測泛化與「入侵後圍堵（M2）」</h3>
+          <p data-lang-en>Reproduce multi-route AD switching and <code>verified_remediation</code> on live VMs, add mid-episode dynamic permission revocation (<code>R2-3</code>) and untouched hold-out blind evaluation (<code>R2-6</code>), and expand the graph to <strong>credential-, data-, and Kubernetes NetworkPolicy containment</strong> (verifying that a compromised workload still cannot reach platform secrets).</p>
+          <p data-lang-zh>於多機環境重現多路線切換與修補互證，推進執行中途動態收權（<code>R2-3</code>）、多機種子統計檢定與保留情境盲測（<code>R2-6</code>）；同步擴充 <strong>M2 入侵後圍堵拓撲</strong>（納入憑證、快取資料、API Scope 與 K8s NetworkPolicy 實測探針，驗證單一容器失陷後仍無法橫向竊取平台核心機密）。</p>
+        </li>
+
+        <li>
+          <span class="roadmap-phase"><span data-lang-en>Phase 3 · Near-Term GTM</span><span data-lang-zh>第三階段 · 近期場域落地</span></span>
+          <h3 data-lang-en>Scoped Pilots with 1–2 Design Partners</h3>
+          <h3 data-lang-zh>與 1–2 家企業設計夥伴執行驗證試辦（Scoped Pilot）</h3>
+          <p data-lang-en>Partner with cloud-deploying software companies, system integrators (SIs), or enterprise security/R&amp;D teams facing customer security audits. Model representative permission topologies in isolated environments without touching production secrets, and deliver auditable before/after remediation proof.</p>
+          <p data-lang-zh>攜手具雲端自動化部署、AI 代理導入或需向大客戶提出資安佐證之軟體團隊、系統整合商（SI）與企業研發部門，在不接觸正式機密的前提下於隔離環境建模，交付權限基線與修補前後對照報告，實測減少的工程評估工時與誤擋率。</p>
+        </li>
+
+        <li>
+          <span class="roadmap-phase"><span data-lang-en>Phase 4 · Productization</span><span data-lang-zh>第四階段 · 模組化與平台演進</span></span>
+          <h3 data-lang-en>Server-Side Defender Suite &amp; Continuous Governance</h3>
+          <h3 data-lang-zh>伺服器端 Defender Suite 與持續治理報告</h3>
+          <p data-lang-en>Convert high-reuse pilot workflows into standardized modules: deterministic PR <code>CI Gate</code>, read-only <code>Drift Monitor</code> collectors, server-side <code>SoD Approval Chain</code>, and recurring control-effectiveness evidence aligned with SOC 2, ISO 27001, EU AI Act, and MAS AI Risk Management Guidelines.</p>
+          <p data-lang-zh>依跨客戶交付重用率，將高頻流程轉化為標準化伺服器端模組：PR 確定性門禁（<code>CI Gate</code>）、唯讀權限漂移探針（<code>Drift Monitor</code>）、伺服器端職能分離簽核鏈（<code>SoD Approval Chain</code>），以及對齊 SOC 2、ISO 27001、EU AI Act 與新加坡 MAS AI 風險管理指引之定期控制有效性報告。</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ==================== DIFFERENTIATION ==================== -->
+  <section class="section" id="difference">
+    <div class="container">
+      <p class="eyebrow"><span data-lang-en>Positioning</span><span data-lang-zh>市場差異化定位</span></p>
+      <h2 data-lang-en>Where Gjallar sits alongside scanners, pentesting, and compliance tools.</h2>
+      <h2 data-lang-zh>不重造單點掃描器或模型排行榜——專注補齊「修補預演與控制有效性證據」。</h2>
       <div class="grid grid-3">
         <div class="card">
-          <p class="card-kicker">Autonomous pentesting</p>
-          <h3>Find paths</h3>
-          <p>Broad discovery is the product. We do not claim broader coverage.</p>
+          <p class="card-kicker"><span data-lang-en>Static Scanners &amp; GRC</span><span data-lang-zh>靜態掃描與合規盤點工具</span></p>
+          <h3 data-lang-en>Prove a setting exists</h3>
+          <h3 data-lang-zh>證明「設定存在」</h3>
+          <p data-lang-en>Tools like secret scanners, single-policy analyzers, and GRC platforms check individual configs, but rarely prove whether chained permissions are severed or whether a fix breaks deploys.</p>
+          <p data-lang-zh>密鑰掃描、單一政策檢查與合規自動化平台擅長盤點單點設定，但難以驗證跨平面組合路徑是否真正被阻斷，或收權後是否影響正常發版。</p>
         </div>
         <div class="card">
-          <p class="card-kicker">Benchmarks</p>
-          <h3>Rank models</h3>
-          <p>Useful scores. They rarely connect a failure back to an operational control.</p>
+          <p class="card-kicker"><span data-lang-en>Autonomous Pentesting</span><span data-lang-zh>自動化滲透測試服務</span></p>
+          <h3 data-lang-en>Discover live exposures</h3>
+          <h3 data-lang-zh>聚焦「廣度弱點發現」</h3>
+          <p data-lang-en>Broad offensive discovery across live networks is valuable. Gjallar focuses on a tighter governance loop: linking specific CI/IAM/AD changes to pre-fix simulation, deploy regression, and SoD approvals.</p>
+          <p data-lang-zh>自動化滲透平台強於廣泛探索現網弱點；Gjallar 則聚焦於將「特定權限與部署變更 → 沙箱修補預演與正常發版回歸 → 雙人簽核紀錄」連成可重複執行的治理閉環。</p>
         </div>
         <div class="card comparison-focus">
-          <p class="card-kicker">Gjallar</p>
-          <h3>Test governance</h3>
-          <p>Replay the same lab. Oracle-verify the outcome. Improve the control.</p>
+          <p class="card-kicker"><span data-lang-en>Gjallar</span><span data-lang-zh>Gjallar 的核心位置</span></p>
+          <h3 data-lang-en>Verify controls &amp; safe fixes</h3>
+          <h3 data-lang-zh>驗證「控制有效且修補安全」</h3>
+          <p data-lang-en>Replay the exact isolated baseline whenever models, grants, or policies change—confirming the attack fails, normal workflows pass, and every claim maps to out-of-band evidence.</p>
+          <p data-lang-zh>每當模型、規則或系統授權異動時，在相同隔離基線重跑對照演練——確認攻擊失敗、正常作業通過，且每一句結論皆能回溯至帶外查核紀錄。</p>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="section" id="team">
+  <!-- ==================== TEAM ==================== -->
+  <section class="section section-alt" id="team">
     <div class="container">
-      <p class="eyebrow">Team</p>
-      <h2>Marshorn Technologies</h2>
-      <div class="grid grid-2 team-grid">
+      <p class="eyebrow"><span data-lang-en>Team &amp; Ecosystem</span><span data-lang-zh>核心團隊與新創生態系</span></p>
+      <h2>Marshorn Technologies Co., Ltd.</h2>
+
+      <div class="grid team-grid">
         <div class="card team-card">
-          <img class="avatar" src="img/IMG_2160.JPG" alt="Scott Fang" width="96" height="96" />
-          <h3>Scott Fang</h3>
-          <p class="team-role">Founder &amp; Lead Researcher</p>
-          <p>Lab fixtures, oracles, and the dual-agent loop. Focus: post-compromise Windows AD evaluation.</p>
+          <img class="avatar" src="img/IMG_2160.JPG" alt="Scott Fang" width="92" height="92" />
+          <h3>Scott Fang <span data-lang-zh>（方聖傑）</span></h3>
+          <p class="team-role">
+            <span data-lang-en>Founder &amp; Product / Lead Researcher</span>
+            <span data-lang-zh>創辦人暨產品與技術負責人</span>
+          </p>
+          <p data-lang-en>Cross-domain software engineering background; holds CRTO and CRTL certifications. Leads Gjallar’s dual-agent evaluation loop, Windows AD lab, cross-plane permission-topology engine (<code>Defender Suite</code>), and design-partner pilots.</p>
+          <p data-lang-zh>具跨領域軟體開發經驗並取得 CRTO、CRTL 等攻防認證。主導雙代理評估迴圈、Windows AD 實驗環境、跨平面權限拓撲分析引擎與設計夥伴需求對接。</p>
           <p class="profile-links">
             <a href="mailto:scott.fang@marshorn.com">Email</a>
             <a href="https://github.com/Scottman625" rel="noopener noreferrer">GitHub</a>
             <a href="https://www.linkedin.com/in/scottfang6a6965753951" rel="noopener noreferrer">LinkedIn</a>
           </p>
         </div>
+
         <div class="card team-card">
-          <img class="avatar miranda-avatar" src="img/大頭照.png" alt="Lin-Chun-Yu (Miranda)" width="96" height="96" />
-          <h3>Lin-Chun-Yu (Miranda)</h3>
-          <p class="team-role">AI Security Researcher</p>
-          <p>Responsible for AI security and the Linux track at Marshorn / Gjallar.</p>
+          <img class="avatar miranda-avatar" src="img/大頭照.png" alt="Lin-Chun-Yu (Miranda)" width="92" height="92" />
+          <h3>Lin-Chun-Yu (Miranda) <span data-lang-zh>（林純宇）</span></h3>
+          <p class="team-role">
+            <span data-lang-en>AI Security Researcher</span>
+            <span data-lang-zh>AI 資安研究與 Linux 測試協作</span>
+          </p>
+          <p data-lang-en>Leads the isolated Linux evaluation track, QEMU virtual machine provisioning, and privilege-escalation scenario packaging; evaluates multi-model execution behavior and expands AI security research (including prompt injection).</p>
+          <p data-lang-zh>負責 Linux 隔離測試軌道、QEMU 虛擬機環境建置與提權場景封裝，協助評估多語言模型於受控環境之表現，並延伸投入 Prompt Injection 等 AI Security 研究。</p>
           <p class="profile-links">
             <a href="https://github.com/Lin-Chun-Yu" rel="noopener noreferrer">GitHub</a>
             <a href="https://www.linkedin.com/in/%E7%B4%94%E5%AE%87-%E6%9E%97-7705551a2" rel="noopener noreferrer">LinkedIn</a>
           </p>
         </div>
+
         <div class="card team-card">
-          <img class="avatar" src="img/oscar.jpg" alt="Oscar Yuh" width="96" height="96" />
+          <img class="avatar" src="img/oscar.jpg" alt="Oscar Yuh" width="92" height="92" />
           <h3>Oscar Yuh</h3>
-          <p class="team-role">Audit Consultant</p>
-          <p>Responsible for audit and governance oversight at Marshorn.</p>
+          <p class="team-role">
+            <span data-lang-en>Audit &amp; Governance Advisor</span>
+            <span data-lang-zh>外部資訊稽核與治理顧問</span>
+          </p>
+          <p data-lang-en>External advisor experienced in IT audit and enterprise governance. Reviews validation scenario design, Segregation-of-Duties (<code>SoD</code>) control logic, and structured report alignment with internal-control and audit workflows.</p>
+          <p data-lang-zh>具資訊稽核與企業治理實務經驗。協助檢視驗證場景設計、職能分離（<code>SoD</code>）控管邏輯，以及結構化證據報告與企業內控查核需求之對齊。</p>
           <p class="profile-links">
             <a href="https://www.linkedin.com/in/oscaryuh/" rel="noopener noreferrer">LinkedIn</a>
           </p>
         </div>
       </div>
+
+      <div class="recognition-bar">
+        <div>
+          <h3 data-lang-en>NVIDIA Inception Program Member</h3>
+          <h3 data-lang-zh>NVIDIA Inception 新創計畫成員</h3>
+          <p data-lang-en>Marshorn Technologies Co., Ltd. was approved as a member of the NVIDIA Inception program in September 2026 (startup program membership; does not constitute product endorsement).</p>
+          <p data-lang-zh>Marshorn Technologies Co., Ltd. 於 2026 年 9 月通過審核入選 NVIDIA Inception 新創加速計畫（屬新創成員資格，依規範聲明非技術或產品背書）。</p>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section class="section section-alt" id="contact">
+  <!-- ==================== CONTACT ==================== -->
+  <section class="section" id="contact">
     <div class="container contact-grid">
       <div>
-        <p class="eyebrow">Contact</p>
-        <h2>Scoped research pilots.</h2>
-        <p class="section-lede">One security or research partner, plus infrastructure for repeatable multi-VM evaluation.</p>
+        <p class="eyebrow"><span data-lang-en>Contact</span><span data-lang-zh>聯繫與合作</span></p>
+        <h2 data-lang-en>Scoped design-partner pilots &amp; research collaboration.</h2>
+        <h2 data-lang-zh>洽詢固定範圍驗證試辦（Scoped Pilot）與技術合作。</h2>
+        <p class="section-lede" data-lang-en>
+          We are engaging 1–2 design partners (cloud software teams, SIs, or enterprise security/platform units) to model a representative permission &amp; CI/CD deployment slice in an isolated lab and deliver replayable before/after remediation evidence—without requiring production credentials.
+        </p>
+        <p class="section-lede" data-lang-zh>
+          我們正尋找 1 至 2 家具雲端自動化部署、內部權限治理或 AI 代理驗證需求的設計夥伴（含雲端軟體團隊、系統整合商 SI 與企業資安／平台部門），在不接觸正式機密的前提下於隔離環境進行權限拓撲基線建模與修補前後對照驗證。
+        </p>
       </div>
       <div class="contact-card">
-        <p><strong>Email</strong><br/><a href="mailto:scott.fang@marshorn.com">scott.fang@marshorn.com</a></p>
-        <p><strong>Entity</strong><br/>Marshorn Technologies Co., Ltd.</p>
-        <p><strong>Stage</strong><br/>Pre-seed research MVP. No hosted SaaS.</p>
+        <p>
+          <strong><span data-lang-en>Email</span><span data-lang-zh>聯絡信箱</span></strong>
+          <a href="mailto:scott.fang@marshorn.com">scott.fang@marshorn.com</a>
+        </p>
+        <p>
+          <strong><span data-lang-en>Legal Entity</span><span data-lang-zh>公司主體</span></strong>
+          Marshorn Technologies Co., Ltd.
+        </p>
+        <p>
+          <strong><span data-lang-en>Program &amp; Stage</span><span data-lang-zh>現階段狀態</span></strong>
+          <span data-lang-en>Pre-seed research prototype · NVIDIA Inception Member · Scoped Pilots (no public hosted SaaS yet)</span>
+          <span data-lang-zh>Pre-seed 研究原型 · NVIDIA Inception 計畫成員 · 開放設計夥伴試辦（尚無公開託管 SaaS）</span>
+        </p>
       </div>
     </div>
   </section>
@@ -204,8 +461,9 @@
 
 <footer class="site-footer">
   <div class="container footer-inner">
-    <span>&copy; <span id="year"></span> Marshorn Technologies Co., Ltd.</span>
-    <span class="footer-note">Lab-only environments. No production credentials or live payloads.</span>
+    <span>&copy; <span id="year"></span> Marshorn Technologies Co., Ltd. All rights reserved.</span>
+    <span class="footer-note" data-lang-en>Isolated lab &amp; sandbox environments only. NVIDIA and the NVIDIA logo are trademarks and/or registered trademarks of NVIDIA Corporation in the U.S. and other countries.</span>
+    <span class="footer-note" data-lang-zh>僅於受控隔離環境執行驗證演練，不留存正式環境機密。NVIDIA 為 NVIDIA Corporation 於美國及其他國家之商標或註冊商標。</span>
   </div>
 </footer>
 

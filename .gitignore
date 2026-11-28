@@ -1,0 +1,12 @@
+# Internal / non-public documents (TTA plans, program emails, slide drafts, offline assets)
+/internal/
+
+# Office & OS temporary files
+~$*
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Python cache (for local scripts/)
+__pycache__/
+*.py[cod]
