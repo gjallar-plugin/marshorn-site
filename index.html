@@ -7,7 +7,24 @@
 <meta name="description" content="Marshorn Technologies builds Gjallar: cross-plane permission-graph analysis, isolated sandbox remediation rehearsal, and oracle-verified AI security evaluation. Member of the NVIDIA Inception program." />
 <link rel="icon" type="image/png" href="img/favicon.png" />
 <link rel="apple-touch-icon" href="img/company_mark.png" />
-<link rel="stylesheet" href="styles.css" />
+<style>
+  html { background: #0b0f19; color: #e7ecf7; }
+  html[data-lang="en"] [data-lang-zh],
+  html:not([data-lang="zh"]) [data-lang-zh] { display: none !important; }
+  html[data-lang="zh"] [data-lang-en] { display: none !important; }
+</style>
+<script>
+  (function () {
+    try {
+      var q = new URLSearchParams(window.location.search).get("lang");
+      var s = q === "zh" || q === "en" ? q : localStorage.getItem("gjallar_site_lang");
+      var lang = s === "zh" ? "zh" : "en";
+      document.documentElement.setAttribute("data-lang", lang);
+      document.documentElement.setAttribute("lang", lang === "zh" ? "zh-Hant" : "en");
+    } catch (_) {}
+  })();
+</script>
+<link rel="stylesheet" href="styles.css?v=20261128-2" />
 </head>
 <body>
 
@@ -182,6 +199,7 @@
       </div>
 
       <figure class="arch-figure">
+        <div class="arch-scroll">
         <svg viewBox="0 0 980 200" role="img" aria-label="Gjallar four-role separation architecture">
           <rect x="18" y="68" width="160" height="64" rx="10" fill="#131a2b" stroke="#4f9dff" stroke-width="1.6"/>
           <text x="98" y="96" text-anchor="middle" fill="#e7ecf7" font-size="15" font-weight="600">1. Attacker</text>
@@ -208,6 +226,7 @@
           <path d="M634 88 L684 52" stroke="#36d399" stroke-width="2"/>
           <path d="M634 112 L684 148" stroke="#9aa5bd" stroke-width="2"/>
         </svg>
+        </div>
         <figcaption data-lang-en>
           Core invariant across our six modular repositories (<code>research-core</code>, <code>defender-suite</code>, <code>ad-agent-lab</code>, <code>linux-agent-lab</code>, <code>eval-shell</code>, and companion pre-write <code>Agent Firewall</code> plugins for Codex &amp; Claude Code): the four roles never mix, and the oracle never shares the attacker’s transport channel.
         </figcaption>
@@ -467,6 +486,6 @@
   </div>
 </footer>
 
-<script src="script.js"></script>
+<script src="script.js?v=20261128-2"></script>
 </body>
 </html>
