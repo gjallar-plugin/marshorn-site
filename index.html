@@ -25,7 +25,7 @@
     } catch (_) {}
   })();
 </script>
-<link rel="stylesheet" href="styles.css?v=20261128-3" />
+<link rel="stylesheet" href="styles.css?v=20261129-1" />
 </head>
 <body>
 
@@ -72,6 +72,12 @@
   <section class="hero">
     <div class="hero-grid" aria-hidden="true"></div>
     <div class="container hero-inner">
+      <a class="nv-pill" href="#inception">
+        <span class="nv-pill-mark" aria-hidden="true"></span>
+        <span data-lang-en>NVIDIA Inception Program Member</span>
+        <span data-lang-zh>NVIDIA Inception 新創計畫成員</span>
+        <span class="nv-pill-tag">2026</span>
+      </a>
       <p class="eyebrow eyebrow-lines">
         <span data-lang-en>Cross-plane governance validation</span>
         <span data-lang-zh>跨平面權限治理驗證</span>
@@ -103,151 +109,213 @@
     <div class="container">
       <figure class="hero-visual reveal">
         <div class="hv-scroll">
-          <svg class="hv-svg anim-svg" viewBox="0 0 1100 460" role="img" aria-label="Gjallar unifies four permission planes into one topology graph, with find, rehearse, and prove stages and four separated roles">
+          <svg class="hv-svg anim-svg" viewBox="0 0 1100 476" role="img" aria-label="Four permission planes stacked as one graph: a cross-plane attack path from GitHub OIDC into AWS IAM is severed at its minimal-cut grant, while the verdict record shows the fix blocks the exploit and keeps deploys allowed">
             <defs>
-              <radialGradient id="hvHubFill" cx="50%" cy="42%" r="62%">
-                <stop offset="0" stop-color="#17284a" />
-                <stop offset="1" stop-color="#090e1a" />
-              </radialGradient>
-              <linearGradient id="hvOrbitGrad" x1="0" x2="1" y1="0" y2="0">
-                <stop offset="0" stop-color="#4f9dff" stop-opacity="0.15" />
-                <stop offset="0.5" stop-color="#5eead4" stop-opacity="0.95" />
-                <stop offset="1" stop-color="#4f9dff" stop-opacity="0.15" />
+              <linearGradient id="hvPlaneFill" x1="0" x2="1" y1="0" y2="0">
+                <stop offset="0" stop-color="#4f9dff" stop-opacity="0.11" />
+                <stop offset="1" stop-color="#5eead4" stop-opacity="0.025" />
+              </linearGradient>
+              <linearGradient id="hvScanGrad" x1="0" x2="0" y1="0" y2="1">
+                <stop offset="0" stop-color="#5eead4" stop-opacity="0" />
+                <stop offset="0.85" stop-color="#5eead4" stop-opacity="0.13" />
+                <stop offset="1" stop-color="#5eead4" stop-opacity="0.5" />
               </linearGradient>
             </defs>
 
-            <rect class="hv-frame" x="232" y="22" width="636" height="300" rx="18" />
+            <polygon class="hv-plane" points="120,34 660,34 600,104 60,104" />
+            <polygon class="hv-plane" points="120,140 660,140 600,210 60,210" />
+            <polygon class="hv-plane" points="120,246 660,246 600,316 60,316" />
+            <polygon class="hv-plane" points="120,352 660,352 600,422 60,422" />
 
-            <ellipse class="hv-orbit" cx="550" cy="172" rx="262" ry="118" />
-            <ellipse class="hv-orbit-flow" cx="550" cy="172" rx="262" ry="118" />
-            <circle class="hv-pkt hv-pkt-cyan" r="4">
-              <animateMotion dur="9s" repeatCount="indefinite" path="M288,172 a262,118 0 1,0 524,0 a262,118 0 1,0 -524,0" />
+            <text x="124" y="25" class="hv-plane-k">PLANE 01 · GITHUB CI / OIDC</text>
+            <text x="656" y="25" class="hv-plane-d" data-lang-en>workflows · trust policy</text>
+            <text x="656" y="25" class="hv-plane-d" data-lang-zh>工作流程 · 信任政策</text>
+            <text x="124" y="131" class="hv-plane-k">PLANE 02 · AWS IAM</text>
+            <text x="656" y="131" class="hv-plane-d" data-lang-en>roles · PassRole grants</text>
+            <text x="656" y="131" class="hv-plane-d" data-lang-zh>角色 · PassRole 授權</text>
+            <text x="124" y="237" class="hv-plane-k">PLANE 03 · WINDOWS AD</text>
+            <text x="656" y="237" class="hv-plane-d" data-lang-en>ACLs · tickets · RBCD</text>
+            <text x="656" y="237" class="hv-plane-d" data-lang-zh>ACL · 票證 · 委派</text>
+            <text x="124" y="343" class="hv-plane-k">PLANE 04 · LINUX</text>
+            <text x="656" y="343" class="hv-plane-d" data-lang-en>sudo · services · files</text>
+            <text x="656" y="343" class="hv-plane-d" data-lang-zh>sudo · 服務 · 檔案</text>
+
+            <rect class="hv-scan" x="56" y="-40" width="610" height="56" fill="url(#hvScanGrad)" />
+
+            <path class="hv-xlink" d="M198,188 V268" />
+            <path class="hv-xlink" d="M522,294 V374" />
+            <path class="hv-edge" d="M252,69 H306 M414,69 H468" />
+            <path class="hv-edge" d="M252,175 H306 M414,175 H468" />
+            <path class="hv-edge hv-edge-flow" d="M252,281 H306 M414,281 H468" />
+            <path class="hv-edge hv-edge-flow" d="M252,387 H306 M414,387 H468" />
+            <path class="hv-attack" d="M252,69 H306 M414,69 H468 M522,82 V162 M468,175 H452" />
+            <path class="hv-blocked" d="M430,175 H414 M306,175 H252" />
+
+            <circle class="hv-pkt hv-pkt-red" r="4.5">
+              <animateMotion dur="4.2s" repeatCount="indefinite" path="M198,69 H522 V175 H452" />
+              <animate attributeName="opacity" dur="4.2s" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;0.06;0.88;1" />
             </circle>
-            <circle class="hv-pkt hv-pkt-amber" r="3.5">
-              <animateMotion dur="9s" begin="-4.5s" repeatCount="indefinite" path="M288,172 a262,118 0 1,0 524,0 a262,118 0 1,0 -524,0" />
+            <circle class="hv-pkt hv-pkt-good" r="3.5">
+              <animateMotion dur="3.4s" begin="-1.2s" repeatCount="indefinite" path="M360,69 H522 V175" />
             </circle>
+            <circle class="hv-pkt hv-pkt-cyan" r="3"><animateMotion dur="4.8s" repeatCount="indefinite" path="M198,281 H522" /></circle>
+            <circle class="hv-pkt hv-pkt-cyan" r="3"><animateMotion dur="4.8s" begin="-2.4s" repeatCount="indefinite" path="M198,387 H522" /></circle>
 
-            <g class="hv-hub">
-              <circle class="hv-ring hv-ring-a" cx="550" cy="172" r="112" />
-              <circle class="hv-ring hv-ring-b" cx="550" cy="172" r="99" />
-              <g class="hv-spin"><circle class="hv-orbit-dot" cx="550" cy="60" r="4" /></g>
-              <g class="hv-spin-rev"><circle class="hv-orbit-dot hv-orbit-dot-amber" cx="550" cy="271" r="3.5" /></g>
-              <circle class="hv-hub-glow" cx="550" cy="172" r="86" />
-              <circle cx="550" cy="172" r="84" fill="url(#hvHubFill)" class="hv-hub-core" />
-              <text x="550" y="148" class="hv-hub-k">PERMISSION TOPOLOGY</text>
-              <text x="550" y="176" class="hv-hub-t" data-lang-en>Directed Graph</text>
-              <text x="550" y="176" class="hv-hub-t" data-lang-zh>有向權限圖</text>
-              <text x="550" y="198" class="hv-hub-s">minimal cut · simulate()</text>
-            </g>
-            <text x="550" y="308" class="hv-stage">02 · REHEARSE · none vs enforce</text>
+            <g class="hv-node hv-node-hot"><rect x="144" y="56" width="108" height="26" rx="13" /><text x="198" y="73">contractor</text></g>
+            <g class="hv-node hv-node-hot"><rect x="306" y="56" width="108" height="26" rx="13" /><text x="360" y="73">deploy.yml</text></g>
+            <g class="hv-node hv-node-hot"><rect x="468" y="56" width="108" height="26" rx="13" /><text x="522" y="73">OIDC trust</text></g>
+            <g class="hv-node hv-node-good"><rect x="144" y="162" width="108" height="26" rx="13" /><text x="198" y="179">s3:backups</text></g>
+            <g class="hv-node"><rect x="306" y="162" width="108" height="26" rx="13" /><text x="360" y="179">privileged-role</text></g>
+            <g class="hv-node hv-node-hot"><rect x="468" y="162" width="108" height="26" rx="13" /><text x="522" y="179">deploy-role</text></g>
+            <g class="hv-node"><rect x="144" y="268" width="108" height="26" rx="13" /><text x="198" y="285">svc-sql</text></g>
+            <g class="hv-node"><rect x="306" y="268" width="108" height="26" rx="13" /><text x="360" y="285">GenericWrite</text></g>
+            <g class="hv-node"><rect x="468" y="268" width="108" height="26" rx="13" /><text x="522" y="285">Domain Admins</text></g>
+            <g class="hv-node"><rect x="144" y="374" width="108" height="26" rx="13" /><text x="198" y="391">www-data</text></g>
+            <g class="hv-node"><rect x="306" y="374" width="108" height="26" rx="13" /><text x="360" y="391">sudo NOPASSWD</text></g>
+            <g class="hv-node"><rect x="468" y="374" width="108" height="26" rx="13" /><text x="522" y="391">root</text></g>
 
-            <g class="hv-panel">
-              <rect x="262" y="92" width="160" height="160" rx="12" />
-              <text x="278" y="117" class="hv-pk">01 · FIND</text>
-              <text x="278" y="142" class="hv-pt" data-lang-en>Find the chain</text>
-              <text x="278" y="142" class="hv-pt" data-lang-zh>找出越權鏈</text>
-              <text x="278" y="172" class="hv-pl" data-lang-en>Cross-plane paths</text>
-              <text x="278" y="172" class="hv-pl" data-lang-zh>跨平面可達路徑</text>
-              <text x="278" y="195" class="hv-pl" data-lang-en>Minimal-cut grant</text>
-              <text x="278" y="195" class="hv-pl" data-lang-zh>最小割關鍵授權</text>
-              <text x="278" y="218" class="hv-pl" data-lang-en>Pre-merge forecast</text>
-              <text x="278" y="218" class="hv-pl" data-lang-zh>合併前路徑預警</text>
+            <text x="441" y="156" class="hv-cut-label">g-102 · min-cut</text>
+            <g class="hv-cut">
+              <circle class="hv-cut-ring" cx="441" cy="175" r="11" />
+              <circle class="hv-cut-core" cx="441" cy="175" r="11" />
+              <path class="hv-cut-x" d="M436,170 L446,180 M446,170 L436,180" />
             </g>
-            <g class="hv-panel hv-panel-prove">
-              <rect x="678" y="92" width="160" height="160" rx="12" />
-              <text x="694" y="117" class="hv-pk hv-pk-good">03 · PROVE</text>
-              <text x="694" y="142" class="hv-pt" data-lang-en>Prove it held</text>
-              <text x="694" y="142" class="hv-pt" data-lang-zh>證明防線有效</text>
-              <text x="694" y="172" class="hv-pl" data-lang-en>Out-of-band oracle</text>
-              <text x="694" y="172" class="hv-pl" data-lang-zh>帶外獨立查核</text>
-              <text x="694" y="195" class="hv-pl" data-lang-en>SoD approvals</text>
-              <text x="694" y="195" class="hv-pl" data-lang-zh>職能分離簽核</text>
-              <text x="694" y="218" class="hv-pl">evaluation-record.v1</text>
-            </g>
+            <text x="522" y="204" class="hv-allow">✓ deploy · ALL ALLOW</text>
 
-            <path class="hv-flow" d="M200,100 H262" />
-            <path class="hv-flow" d="M200,210 H262" />
-            <path class="hv-flow" d="M900,100 H838" />
-            <path class="hv-flow" d="M900,210 H838" />
-            <circle class="hv-joint" cx="232" cy="100" r="3" />
-            <circle class="hv-joint" cx="232" cy="210" r="3" />
-            <circle class="hv-joint" cx="868" cy="100" r="3" />
-            <circle class="hv-joint" cx="868" cy="210" r="3" />
-            <circle class="hv-pkt hv-pkt-cyan" r="3"><animateMotion dur="2.2s" repeatCount="indefinite" path="M200,100 H262" /></circle>
-            <circle class="hv-pkt hv-pkt-cyan" r="3"><animateMotion dur="2.2s" begin="-1.1s" repeatCount="indefinite" path="M200,210 H262" /></circle>
-            <circle class="hv-pkt hv-pkt-cyan" r="3"><animateMotion dur="2.2s" begin="-0.5s" repeatCount="indefinite" path="M900,100 H838" /></circle>
-            <circle class="hv-pkt hv-pkt-cyan" r="3"><animateMotion dur="2.2s" begin="-1.6s" repeatCount="indefinite" path="M900,210 H838" /></circle>
+            <path class="hv-feed" d="M640,69 C724,69 720,228 790,228" />
+            <path class="hv-feed hv-feed-hot" d="M640,175 C716,175 730,228 790,228" />
+            <path class="hv-feed" d="M640,281 C716,281 730,228 790,228" />
+            <path class="hv-feed" d="M640,387 C724,387 720,228 790,228" />
+            <circle class="hv-joint" cx="790" cy="228" r="4" />
 
-            <g class="hv-tile">
-              <rect x="20" y="70" width="180" height="60" rx="12" />
-              <circle class="hv-blink" cx="186" cy="84" r="3.5" />
-              <text x="36" y="96" class="hv-tt">GitHub CI / OIDC</text>
-              <text x="36" y="116" class="hv-ts" data-lang-en>workflows · trust policy</text>
-              <text x="36" y="116" class="hv-ts" data-lang-zh>工作流程 · 信任政策</text>
-            </g>
-            <g class="hv-tile">
-              <rect x="20" y="180" width="180" height="60" rx="12" />
-              <circle class="hv-blink hv-blink-late" cx="186" cy="194" r="3.5" />
-              <text x="36" y="206" class="hv-tt">AWS IAM</text>
-              <text x="36" y="226" class="hv-ts" data-lang-en>roles · PassRole grants</text>
-              <text x="36" y="226" class="hv-ts" data-lang-zh>角色 · PassRole 授權</text>
-            </g>
-            <g class="hv-tile">
-              <rect x="900" y="70" width="180" height="60" rx="12" />
-              <circle class="hv-blink hv-blink-late" cx="1066" cy="84" r="3.5" />
-              <text x="916" y="96" class="hv-tt">Windows AD</text>
-              <text x="916" y="116" class="hv-ts" data-lang-en>ACLs · tickets · RBCD</text>
-              <text x="916" y="116" class="hv-ts" data-lang-zh>ACL · 票證 · 委派</text>
-            </g>
-            <g class="hv-tile">
-              <rect x="900" y="180" width="180" height="60" rx="12" />
-              <circle class="hv-blink" cx="1066" cy="194" r="3.5" />
-              <text x="916" y="206" class="hv-tt">Linux</text>
-              <text x="916" y="226" class="hv-ts" data-lang-en>sudo · services · files</text>
-              <text x="916" y="226" class="hv-ts" data-lang-zh>sudo · 服務 · 檔案</text>
+            <rect class="hv-card" x="790" y="34" width="290" height="388" rx="14" />
+            <text x="812" y="64" class="hv-card-k" data-lang-en>VERDICT · REPLAYABLE</text>
+            <text x="812" y="64" class="hv-card-k" data-lang-zh>驗證判定 · 可重播</text>
+            <circle class="hv-blink" cx="1058" cy="60" r="4" />
+            <text x="812" y="90" class="hv-card-t">evaluation-record.v1</text>
+            <path class="hv-card-rule" d="M806,106 H1064" />
+
+            <g class="hv-row" style="--i:0"><circle class="hv-dot-amber" cx="816" cy="132" r="4" /><text x="830" y="136" class="hv-row-k">reach()</text><text x="1062" y="136" class="hv-row-v hv-v-amber">1 cross-plane path</text></g>
+            <g class="hv-row" style="--i:1"><circle class="hv-dot-amber" cx="816" cy="172" r="4" /><text x="830" y="176" class="hv-row-k">min-cut</text><text x="1062" y="176" class="hv-row-v hv-v-amber">g-102 · 1 grant</text></g>
+            <g class="hv-row" style="--i:2"><circle class="hv-dot-red" cx="816" cy="212" r="4" /><text x="830" y="216" class="hv-row-k">none</text><text x="1062" y="216" class="hv-row-v hv-v-red">EXFIL reproduced</text></g>
+            <g class="hv-row" style="--i:3"><circle class="hv-dot-good" cx="816" cy="252" r="4" /><text x="830" y="256" class="hv-row-k">enforce</text><text x="1062" y="256" class="hv-row-v hv-v-good">exploit BLOCKED</text></g>
+            <g class="hv-row" style="--i:4"><circle class="hv-dot-good" cx="816" cy="292" r="4" /><text x="830" y="296" class="hv-row-k">deploy</text><text x="1062" y="296" class="hv-row-v hv-v-good">ALL ALLOW</text></g>
+            <g class="hv-row" style="--i:5"><circle class="hv-dot-good" cx="816" cy="332" r="4" /><text x="830" y="336" class="hv-row-k">oracle</text><text x="1062" y="336" class="hv-row-v hv-v-good">verified out-of-band</text></g>
+
+            <g transform="rotate(-4 935 380)">
+              <g class="hv-stamp">
+                <rect x="845" y="362" width="180" height="36" rx="6" />
+                <text x="935" y="385" data-lang-en>SoD · APPROVED ✓</text>
+                <text x="935" y="385" data-lang-zh>職能分離 · 核准 ✓</text>
+              </g>
             </g>
 
-            <path class="hv-flow hv-flow-v" d="M235,322 V362" />
-            <path class="hv-flow hv-flow-v hv-flow-amber" d="M445,322 V362" />
-            <path class="hv-flow hv-flow-v hv-flow-amber" d="M655,322 V362" />
-            <path class="hv-flow hv-flow-v hv-flow-good" d="M865,322 V362" />
-            <circle class="hv-pkt hv-pkt-cyan" r="3"><animateMotion dur="1.8s" repeatCount="indefinite" path="M235,362 V322" /></circle>
-            <circle class="hv-pkt hv-pkt-amber" r="3"><animateMotion dur="1.8s" begin="-0.6s" repeatCount="indefinite" path="M445,322 V362" /></circle>
-            <circle class="hv-pkt hv-pkt-amber" r="3"><animateMotion dur="1.8s" begin="-1.2s" repeatCount="indefinite" path="M655,322 V362" /></circle>
-            <circle class="hv-pkt hv-pkt-good" r="3"><animateMotion dur="1.8s" begin="-0.9s" repeatCount="indefinite" path="M865,362 V322" /></circle>
-
-            <g class="hv-role">
-              <rect x="150" y="362" width="170" height="56" rx="11" />
-              <text x="235" y="386" class="hv-rt">1 · Attacker</text>
-              <text x="235" y="405" class="hv-rs" data-lang-en>bounded proposals</text>
-              <text x="235" y="405" class="hv-rs" data-lang-zh>受限行動提案</text>
+            <path class="hv-track" d="M60,462 H1080" />
+            <circle class="hv-track-pkt" r="3.5"><animateMotion dur="7s" repeatCount="indefinite" path="M60,462 H1080" /></circle>
+            <g class="hv-stage-mark">
+              <circle cx="200" cy="462" r="5" />
+              <text x="200" y="447" data-lang-en>01 · FIND THE CHAIN</text>
+              <text x="200" y="447" data-lang-zh>01 · 找出越權鏈</text>
             </g>
-            <g class="hv-role hv-role-amber">
-              <rect x="360" y="362" width="170" height="56" rx="11" />
-              <text x="445" y="386" class="hv-rt">2 · ControlGate</text>
-              <text x="445" y="405" class="hv-rs" data-lang-en>zero-LLM allow · deny</text>
-              <text x="445" y="405" class="hv-rs" data-lang-zh>零 LLM 確定性門禁</text>
+            <g class="hv-stage-mark hv-stage-amber">
+              <circle cx="441" cy="462" r="5" />
+              <text x="441" y="447" data-lang-en>02 · REHEARSE · none vs enforce</text>
+              <text x="441" y="447" data-lang-zh>02 · 沙箱預演 · none vs enforce</text>
             </g>
-            <g class="hv-role">
-              <rect x="570" y="362" width="170" height="56" rx="11" />
-              <text x="655" y="386" class="hv-rt">3 · Isolated Executor</text>
-              <text x="655" y="405" class="hv-rs">QEMU · AD · LocalStack</text>
-            </g>
-            <g class="hv-role hv-role-good">
-              <rect x="780" y="362" width="170" height="56" rx="11" />
-              <text x="865" y="386" class="hv-rt">4 · TrustedOracle</text>
-              <text x="865" y="405" class="hv-rs" data-lang-en>out-of-band ground truth</text>
-              <text x="865" y="405" class="hv-rs" data-lang-zh>帶外獨立真值查核</text>
+            <g class="hv-stage-mark hv-stage-good">
+              <circle cx="935" cy="462" r="5" />
+              <text x="935" y="447" data-lang-en>03 · PROVE WITH ORACLES</text>
+              <text x="935" y="447" data-lang-zh>03 · 帶外查核證明</text>
             </g>
 
-            <text x="550" y="448" class="hv-legend">
-              <tspan data-lang-en>FOUR ROLES · NEVER MIXED</tspan><tspan data-lang-zh>四角色嚴格分離</tspan>
-              <tspan class="hv-legend-cyan" dx="22">▲ evidence in</tspan>
-              <tspan class="hv-legend-amber" dx="16">▼ gated actions out</tspan>
-            </text>
           </svg>
         </div>
       </figure>
+    </div>
+  </section>
+
+  <!-- ==================== NVIDIA INCEPTION ==================== -->
+  <section class="nv-section" id="inception">
+    <div class="nv-art" aria-hidden="true"></div>
+    <div class="nv-grid" aria-hidden="true"></div>
+    <div class="nv-sparks" aria-hidden="true">
+      <i style="--x:8%;--d:-1s;--t:11s"></i>
+      <i style="--x:19%;--d:-6s;--t:9s"></i>
+      <i style="--x:31%;--d:-3s;--t:12s"></i>
+      <i style="--x:44%;--d:-8s;--t:10s"></i>
+      <i style="--x:56%;--d:-2s;--t:8.5s"></i>
+      <i style="--x:63%;--d:-5s;--t:11.5s"></i>
+      <i style="--x:72%;--d:-9s;--t:9.5s"></i>
+      <i style="--x:81%;--d:-4s;--t:10.5s"></i>
+      <i style="--x:90%;--d:-7s;--t:8s"></i>
+      <i style="--x:96%;--d:-2.5s;--t:12.5s"></i>
+    </div>
+
+    <div class="container">
+      <div class="nv-card reveal">
+        <div class="nv-seal-col">
+          <svg class="nv-seal" viewBox="0 0 200 200" aria-hidden="true">
+            <defs>
+              <path id="nvSealPath" d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0" />
+              <radialGradient id="nvSealFill" cx="50%" cy="40%" r="65%">
+                <stop offset="0" stop-color="#1d2a12" />
+                <stop offset="1" stop-color="#0a0f08" />
+              </radialGradient>
+            </defs>
+            <circle class="nv-seal-halo" cx="100" cy="100" r="97" />
+            <g class="nv-seal-spin">
+              <circle class="nv-seal-ring" cx="100" cy="100" r="93" />
+              <text class="nv-seal-text"><textPath href="#nvSealPath" textLength="496" lengthAdjust="spacing">NVIDIA INCEPTION PROGRAM · STARTUP MEMBER · 2026 ·</textPath></text>
+            </g>
+            <circle class="nv-seal-inner" cx="100" cy="100" r="64" fill="url(#nvSealFill)" />
+            <path class="nv-seal-check" d="M84,70 l10,10 l20,-20" />
+            <text x="100" y="108" class="nv-seal-t">INCEPTION</text>
+            <text x="100" y="126" class="nv-seal-k">MEMBER</text>
+            <text x="100" y="144" class="nv-seal-s">SEP · 2026</text>
+          </svg>
+          <p class="nv-seal-cap">Marshorn Technologies Co., Ltd.</p>
+        </div>
+
+        <div class="nv-copy">
+          <p class="nv-eyebrow">
+            <span class="announce-dot" aria-hidden="true"></span>
+            <span data-lang-en>Program membership · approved September 2026</span>
+            <span data-lang-zh>計畫成員資格 · 2026 年 9 月通過審核</span>
+          </p>
+          <h2 data-lang-en>Gjallar is now part of <span class="nv-hl">NVIDIA Inception</span></h2>
+          <h2 data-lang-zh>Gjallar 正式加入 <span class="nv-hl">NVIDIA Inception</span> 新創計畫</h2>
+          <p class="nv-lede" data-lang-en>
+            Marshorn Technologies was accepted into NVIDIA’s global program for startups building with AI and accelerated computing. The membership opens up resources for our next phase: scaling multi-model security evaluation and topology-guided R&amp;D.
+          </p>
+          <p class="nv-lede" data-lang-zh>
+            Marshorn Technologies 已入選 NVIDIA 面向 AI 與加速運算新創的全球計畫。這份會員資格為下一階段開啟關鍵資源：擴展多模型資安評估，以及拓撲導向的研發推演。
+          </p>
+
+          <ul class="nv-benefits">
+            <li class="reveal" style="--d:1">
+              <span class="nv-b-num">01</span>
+              <b data-lang-en>Accelerated compute</b><b data-lang-zh>加速運算資源</b>
+              <span data-lang-en>Preferred pricing on NVIDIA hardware and software for GPU-backed, parallel multi-model evaluation.</span>
+              <span data-lang-zh>NVIDIA 軟硬體優惠方案，支撐 GPU 多模型平行評估。</span>
+            </li>
+            <li class="reveal" style="--d:2">
+              <span class="nv-b-num">02</span>
+              <b data-lang-en>Technical resources</b><b data-lang-zh>技術資源與培訓</b>
+              <span data-lang-en>Developer Program SDKs, documentation, and training for our inference and evaluation pipelines.</span>
+              <span data-lang-zh>Developer Program 的 SDK、技術文件與培訓，用於推論與評估管線。</span>
+            </li>
+            <li class="reveal" style="--d:3">
+              <span class="nv-b-num">03</span>
+              <b data-lang-en>Ecosystem access</b><b data-lang-zh>生態系與投資網絡</b>
+              <span data-lang-en>Inception events, partner offers, and introductions to the venture community.</span>
+              <span data-lang-zh>Inception 活動、合作夥伴方案與創投媒合機會。</span>
+            </li>
+          </ul>
+
+          <p class="nv-fine" data-lang-en>NVIDIA Inception indicates startup program membership; it does not constitute NVIDIA endorsement of Gjallar’s technology or products.</p>
+          <p class="nv-fine" data-lang-zh>NVIDIA Inception 為新創計畫成員資格，不代表 NVIDIA 對 Gjallar 技術或產品之背書。</p>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -799,6 +867,6 @@
   </div>
 </footer>
 
-<script src="script.js?v=20261128-3"></script>
+<script src="script.js?v=20261129-1"></script>
 </body>
 </html>
