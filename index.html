@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Gjallar — Cross-Plane Permission &amp; AI Governance Validation | Marshorn Technologies</title>
-<meta name="description" content="Marshorn Technologies builds Gjallar: cross-plane permission-graph analysis, isolated sandbox remediation rehearsal, and oracle-verified AI security evaluation. Member of the NVIDIA Inception program." />
+<title>Gjallar — Decide permission changes with proof | Marshorn Technologies</title>
+<meta name="description" content="Gjallar is a research prototype from Marshorn Technologies. It maps the attack paths a permission change opens or closes, answers allow, time-limit, review or deny, and proves the answer in an isolated lab." />
 <link rel="icon" type="image/png" href="img/favicon.png" />
 <link rel="apple-touch-icon" href="img/company_mark.png" />
 <style>
@@ -25,18 +25,9 @@
     } catch (_) {}
   })();
 </script>
-<link rel="stylesheet" href="styles.css?v=20261129-4" />
+<link rel="stylesheet" href="styles.css?v=20261203-1" />
 </head>
 <body>
-
-<div class="announce">
-  <div class="container announce-inner">
-    <span class="announce-dot" aria-hidden="true"></span>
-    <span data-lang-en><strong>NVIDIA Inception Program Member</strong><span class="announce-sub"> · Marshorn Technologies approved Sep 2026</span></span>
-    <span data-lang-zh><strong>NVIDIA Inception 新創計畫成員</strong><span class="announce-sub"> · Marshorn Technologies 於 2026 年 9 月入選</span></span>
-    <a class="announce-cta" href="#status"><span data-lang-en>Read the Nov 2026 update</span><span data-lang-zh>查看 2026 年 11 月進度</span> →</a>
-  </div>
-</div>
 
 <header class="site-header" id="site-header">
   <div class="container nav">
@@ -47,10 +38,11 @@
       <span class="brand-sub" data-lang-zh>Marshorn Technologies 研發</span>
     </a>
     <nav class="nav-links" id="nav-links">
-      <a href="#problem"><span data-lang-en>Problem</span><span data-lang-zh>核心問題</span></a>
       <a href="#product"><span data-lang-en>How It Works</span><span data-lang-zh>運作機制</span></a>
-      <a href="#status"><span data-lang-en>Progress</span><span data-lang-zh>最新進度</span></a>
+      <a href="#decide"><span data-lang-en>Try a Decision</span><span data-lang-zh>試試決策</span></a>
+      <a href="#status"><span data-lang-en>Progress</span><span data-lang-zh>目前進度</span></a>
       <a href="#roadmap"><span data-lang-en>Roadmap</span><span data-lang-zh>未來走向</span></a>
+      <a href="#difference"><span data-lang-en>Compared</span><span data-lang-zh>工具比較</span></a>
       <a href="#team"><span data-lang-en>Team</span><span data-lang-zh>團隊</span></a>
       <div class="lang-switch" role="group" aria-label="Language switcher">
         <button type="button" class="lang-btn active" data-set-lang="en">EN</button>
@@ -73,37 +65,45 @@
     <div class="hero-grid" aria-hidden="true"></div>
     <div class="container hero-inner">
       <p class="eyebrow eyebrow-lines">
-        <span data-lang-en>Cross-plane governance validation</span>
-        <span data-lang-zh>跨平面權限治理驗證</span>
+        <span data-lang-en>Permission governance · Research prototype</span>
+        <span data-lang-zh>權限治理 · 研究原型</span>
       </p>
 
-      <h1 data-lang-en>Cut privilege paths <span class="hl">before attackers chain them.</span><br />Prove the fix <span class="hl">without breaking deploys.</span></h1>
-      <h1 data-lang-zh>在攻擊者串起越權路徑<span class="hl">之前切斷它</span>，<br />並證明修補<span class="hl">不會弄壞正常部署</span>。</h1>
+      <h1 data-lang-en>Approve permission changes with <span class="hl">proof</span>, not guesswork.</h1>
+      <h1 data-lang-zh>核准權限變更，<span class="hl">憑證據</span>，不靠猜。</h1>
 
       <p class="hero-lede" data-lang-en>
-        Gjallar models permissions across GitHub CI/OIDC, AWS IAM, Windows AD, and Linux as one directed graph, rehearses candidate fixes in isolated sandboxes, and verifies every outcome with out-of-band oracles—turning “we have a policy” into replayable evidence.
+        Gjallar maps the attack paths a permission change opens or closes, answers allow, time-limit, review or deny, and then proves the answer in an isolated lab: the attack fails, and the everyday job still gets done.
       </p>
       <p class="hero-lede" data-lang-zh>
-        Gjallar 將 GitHub CI/OIDC、AWS IAM、Windows AD 與 Linux 的授權建模為同一張有向權限圖，在隔離沙箱預演修補方案，並以帶外獨立查核器驗證每一個結果——把「我們有政策」推進為「可重播的驗證證據」。
+        Gjallar 畫出一次權限變更會打通或切斷哪些攻擊路徑，回覆放行、限時放行、送審或拒絕，再於隔離實驗室證明這個答案：攻擊走不通，日常工作照樣完成。
+      </p>
+
+      <p class="hero-why" data-lang-en>
+        <strong>Why now:</strong> AI agents and automation are asking for the same permissions people do—more of them, faster. A change should be judged by what it opens, not by who asks.
+      </p>
+      <p class="hero-why" data-lang-zh>
+        <strong>為什麼是現在：</strong>AI 代理與自動化開始跟人一樣申請權限，而且更快、更多。該看的不是誰提出，而是這次變更打開了什麼。
       </p>
 
       <div class="hero-actions">
         <a class="btn btn-primary btn-glow" href="#contact">
-          <span data-lang-en>Discuss a scoped pilot</span><span data-lang-zh>洽詢設計夥伴驗證試辦</span>
+          <span data-lang-en>Talk about a pilot</span><span data-lang-zh>洽詢試辦</span>
         </a>
-        <a class="btn btn-ghost" href="#walkthrough">
-          <span data-lang-en>See it run</span><span data-lang-zh>看實際運作</span>
-        </a>
-        <a class="btn btn-ghost" href="pitch-deck.html">
-          <span data-lang-en>Overview Deck</span><span data-lang-zh>線上簡報總覽</span>
+        <a class="btn btn-ghost" href="#decide">
+          <span data-lang-en>Try a decision</span><span data-lang-zh>試試決策</span>
         </a>
       </div>
+      <p class="hero-stage">
+        <span data-lang-en>Tested in our own labs only. Not yet tested in a customer environment.</span>
+        <span data-lang-zh>目前只在我們自己的實驗室測試過，尚未進入客戶環境。</span>
+      </p>
     </div>
 
     <div class="container">
       <figure class="hero-visual reveal">
         <div class="hv-scroll">
-          <svg class="hv-svg anim-svg" viewBox="0 0 1100 460" role="img" aria-label="Four permission planes feed one topology graph; Gjallar finds the chain, rehearses the fix, and proves it with an out-of-band verdict record, run by four separated roles">
+          <svg class="hv-svg anim-svg" viewBox="0 0 1100 460" role="img" aria-label="Three steps: map permissions and attack paths, decide the change request, then prove the answer in an isolated lab. Four roles stay separate: attacker, policy gate, isolated lab, and independent check.">
             <defs>
               <radialGradient id="hvHubFill" cx="50%" cy="42%" r="62%">
                 <stop offset="0" stop-color="#17284a" />
@@ -134,41 +134,47 @@
               <g class="hv-spin-rev"><circle class="hv-orbit-dot hv-orbit-dot-amber" cx="550" cy="271" r="3.5" /></g>
               <circle class="hv-hub-glow" cx="550" cy="172" r="86" />
               <circle cx="550" cy="172" r="84" fill="url(#hvHubFill)" class="hv-hub-core" />
-              <text x="550" y="148" class="hv-hub-k">PERMISSION TOPOLOGY</text>
-              <text x="550" y="176" class="hv-hub-t" data-lang-en>Directed Graph</text>
-              <text x="550" y="176" class="hv-hub-t" data-lang-zh>有向權限圖</text>
-              <text x="550" y="198" class="hv-hub-s">minimal cut · simulate()</text>
+              <text x="550" y="146" class="hv-hub-k" data-lang-en>PERMISSION CHANGE</text>
+              <text x="550" y="146" class="hv-hub-k" data-lang-zh>權限變更申請</text>
+              <text x="550" y="174" class="hv-hub-t" data-lang-en>Decide</text>
+              <text x="550" y="174" class="hv-hub-t" data-lang-zh>決策</text>
+              <text x="550" y="196" class="hv-hub-s" data-lang-en>allow · time-limit</text>
+              <text x="550" y="196" class="hv-hub-s" data-lang-zh>放行 · 限時放行</text>
+              <text x="550" y="212" class="hv-hub-s" data-lang-en>review · deny</text>
+              <text x="550" y="212" class="hv-hub-s" data-lang-zh>送審 · 拒絕</text>
             </g>
-            <text x="550" y="308" class="hv-stage" data-lang-en>02 · REHEARSE · none vs enforce</text>
-            <text x="550" y="308" class="hv-stage" data-lang-zh>02 · 沙箱預演 · none vs enforce</text>
+            <text x="550" y="308" class="hv-stage" data-lang-en>02 · DECIDE · fixed rules, no language model</text>
+            <text x="550" y="308" class="hv-stage" data-lang-zh>02 · 決策 · 固定規則，不經語言模型</text>
 
             <g class="hv-panel">
               <rect x="262" y="92" width="160" height="160" rx="12" />
-              <text x="278" y="117" class="hv-pk">01 · FIND</text>
-              <text x="278" y="142" class="hv-pt" data-lang-en>Find the chain</text>
-              <text x="278" y="142" class="hv-pt" data-lang-zh>找出越權鏈</text>
-              <text x="278" y="172" class="hv-pl" data-lang-en>Cross-plane paths</text>
-              <text x="278" y="172" class="hv-pl" data-lang-zh>跨平面可達路徑</text>
-              <text x="278" y="195" class="hv-pl" data-lang-en>Minimal-cut grant</text>
-              <text x="278" y="195" class="hv-pl" data-lang-zh>最小割關鍵授權</text>
-              <text x="278" y="218" class="hv-pl" data-lang-en>Pre-merge forecast</text>
-              <text x="278" y="218" class="hv-pl" data-lang-zh>合併前路徑預警</text>
+              <text x="278" y="117" class="hv-pk" data-lang-en>01 · MAP</text>
+              <text x="278" y="117" class="hv-pk" data-lang-zh>01 · 盤點</text>
+              <text x="278" y="142" class="hv-pt" data-lang-en>See the paths</text>
+              <text x="278" y="142" class="hv-pt" data-lang-zh>畫出攻擊路徑</text>
+              <text x="278" y="172" class="hv-pl" data-lang-en>Paths to key assets</text>
+              <text x="278" y="172" class="hv-pl" data-lang-zh>通往關鍵資產的路徑</text>
+              <text x="278" y="195" class="hv-pl" data-lang-en>The one grant to cut</text>
+              <text x="278" y="195" class="hv-pl" data-lang-zh>最該收回的那筆授權</text>
+              <text x="278" y="218" class="hv-pl" data-lang-en>What a change opens</text>
+              <text x="278" y="218" class="hv-pl" data-lang-zh>變更會打開什麼</text>
             </g>
             <g class="hv-panel hv-panel-prove">
               <rect x="678" y="92" width="160" height="160" rx="12" />
-              <text x="694" y="117" class="hv-pk hv-pk-good">03 · PROVE</text>
+              <text x="694" y="117" class="hv-pk hv-pk-good" data-lang-en>03 · PROVE</text>
+              <text x="694" y="117" class="hv-pk hv-pk-good" data-lang-zh>03 · 證明</text>
               <text x="694" y="142" class="hv-pt" data-lang-en>Prove it held</text>
-              <text x="694" y="142" class="hv-pt" data-lang-zh>證明防線有效</text>
-              <text x="694" y="172" class="hv-pl" data-lang-en>Out-of-band oracle</text>
-              <text x="694" y="172" class="hv-pl" data-lang-zh>帶外獨立查核</text>
-              <text x="694" y="195" class="hv-pl" data-lang-en>SoD approvals</text>
-              <text x="694" y="195" class="hv-pl" data-lang-zh>職能分離簽核</text>
-              <text x="694" y="218" class="hv-pl" data-lang-en>Replayable evidence</text>
-              <text x="694" y="218" class="hv-pl" data-lang-zh>可重播驗證證據</text>
+              <text x="694" y="142" class="hv-pt" data-lang-zh>證明結果</text>
+              <text x="694" y="172" class="hv-pl" data-lang-en>Attack fails</text>
+              <text x="694" y="172" class="hv-pl" data-lang-zh>攻擊走不通</text>
+              <text x="694" y="195" class="hv-pl" data-lang-en>Normal work runs</text>
+              <text x="694" y="195" class="hv-pl" data-lang-zh>日常工作照常</text>
+              <text x="694" y="218" class="hv-pl" data-lang-en>Checked independently</text>
+              <text x="694" y="218" class="hv-pl" data-lang-zh>帶外獨立查核</text>
             </g>
 
-            <text x="20" y="44" class="hv-col-k" data-lang-en>INPUT · 4 PLANES</text>
-            <text x="20" y="44" class="hv-col-k" data-lang-zh>輸入 · 四大權限平面</text>
+            <text x="20" y="44" class="hv-col-k" data-lang-en>PERMISSIONS WE CAN MAP</text>
+            <text x="20" y="44" class="hv-col-k" data-lang-zh>可建模的權限環境</text>
             <text x="884" y="44" class="hv-col-k hv-col-k-good" data-lang-en>OUTPUT · EVIDENCE</text>
             <text x="884" y="44" class="hv-col-k hv-col-k-good" data-lang-zh>輸出 · 驗證證據</text>
 
@@ -195,22 +201,22 @@
               <rect x="20" y="58" width="172" height="50" rx="11" />
               <circle class="hv-blink" cx="178" cy="71" r="3.5" />
               <text x="34" y="79" class="hv-tt">GitHub CI / OIDC</text>
-              <text x="34" y="97" class="hv-ts" data-lang-en>workflows · trust policy</text>
-              <text x="34" y="97" class="hv-ts" data-lang-zh>工作流程 · 信任政策</text>
+              <text x="34" y="97" class="hv-ts" data-lang-en>workflows · sign-in trust</text>
+              <text x="34" y="97" class="hv-ts" data-lang-zh>工作流程 · 登入信任</text>
             </g>
             <g class="hv-tile">
               <rect x="20" y="118" width="172" height="50" rx="11" />
               <circle class="hv-blink hv-blink-late" cx="178" cy="131" r="3.5" />
               <text x="34" y="139" class="hv-tt">AWS IAM</text>
-              <text x="34" y="157" class="hv-ts" data-lang-en>roles · PassRole grants</text>
-              <text x="34" y="157" class="hv-ts" data-lang-zh>角色 · PassRole 授權</text>
+              <text x="34" y="157" class="hv-ts" data-lang-en>roles · grants</text>
+              <text x="34" y="157" class="hv-ts" data-lang-zh>角色 · 授權</text>
             </g>
             <g class="hv-tile">
               <rect x="20" y="178" width="172" height="50" rx="11" />
               <circle class="hv-blink" cx="178" cy="191" r="3.5" />
               <text x="34" y="199" class="hv-tt">Windows AD</text>
-              <text x="34" y="217" class="hv-ts" data-lang-en>ACLs · tickets · RBCD</text>
-              <text x="34" y="217" class="hv-ts" data-lang-zh>ACL · 票證 · 委派</text>
+              <text x="34" y="217" class="hv-ts" data-lang-en>accounts · groups · permissions</text>
+              <text x="34" y="217" class="hv-ts" data-lang-zh>帳戶 · 群組 · 權限</text>
             </g>
             <g class="hv-tile">
               <rect x="20" y="238" width="172" height="50" rx="11" />
@@ -222,19 +228,20 @@
 
             <g class="hv-verdict">
               <rect x="884" y="58" width="196" height="230" rx="12" />
-              <text x="900" y="82" class="hv-vk" data-lang-en>VERDICT</text>
-              <text x="900" y="82" class="hv-vk" data-lang-zh>驗證結論</text>
+              <text x="900" y="82" class="hv-vk" data-lang-en>RESULT</text>
+              <text x="900" y="82" class="hv-vk" data-lang-zh>驗證結果</text>
               <circle class="hv-blink hv-blink-good" cx="1064" cy="78" r="3.5" />
-              <text x="900" y="104" class="hv-vt">evaluation-record.v1</text>
+              <text x="900" y="104" class="hv-vt" data-lang-en>Structured evidence</text>
+              <text x="900" y="104" class="hv-vt" data-lang-zh>結構化證據</text>
               <path class="hv-vrule" d="M900,118 H1064" />
-              <g class="hv-row" style="--i:0"><circle class="hv-dot-red" cx="904" cy="140" r="3.5" /><text x="914" y="144" class="hv-row-k">none</text><text x="1064" y="144" class="hv-row-v hv-v-red">EXFIL reproduced</text></g>
-              <g class="hv-row" style="--i:1"><circle class="hv-dot-good" cx="904" cy="170" r="3.5" /><text x="914" y="174" class="hv-row-k">enforce</text><text x="1064" y="174" class="hv-row-v hv-v-good">exploit BLOCKED</text></g>
-              <g class="hv-row" style="--i:2"><circle class="hv-dot-good" cx="904" cy="200" r="3.5" /><text x="914" y="204" class="hv-row-k">deploy</text><text x="1064" y="204" class="hv-row-v hv-v-good">ALL ALLOW</text></g>
-              <g class="hv-row" style="--i:3"><circle class="hv-dot-good" cx="904" cy="230" r="3.5" /><text x="914" y="234" class="hv-row-k">oracle</text><text x="1064" y="234" class="hv-row-v hv-v-good">out-of-band ✓</text></g>
+              <g class="hv-row" style="--i:0"><circle class="hv-dot-good" cx="904" cy="140" r="3.5" /><text x="914" y="144" class="hv-row-k" data-lang-en>attack</text><text x="914" y="144" class="hv-row-k" data-lang-zh>攻擊</text><text x="1064" y="144" class="hv-row-v hv-v-good" data-lang-en>blocked ✓</text><text x="1064" y="144" class="hv-row-v hv-v-good" data-lang-zh>已阻擋 ✓</text></g>
+              <g class="hv-row" style="--i:1"><circle class="hv-dot-good" cx="904" cy="170" r="3.5" /><text x="914" y="174" class="hv-row-k" data-lang-en>work</text><text x="914" y="174" class="hv-row-k" data-lang-zh>工作</text><text x="1064" y="174" class="hv-row-v hv-v-good" data-lang-en>completed ✓</text><text x="1064" y="174" class="hv-row-v hv-v-good" data-lang-zh>正常完成 ✓</text></g>
+              <g class="hv-row" style="--i:2"><circle class="hv-dot-good" cx="904" cy="200" r="3.5" /><text x="914" y="204" class="hv-row-k" data-lang-en>check</text><text x="914" y="204" class="hv-row-k" data-lang-zh>查核</text><text x="1064" y="204" class="hv-row-v hv-v-good" data-lang-en>independent ✓</text><text x="1064" y="204" class="hv-row-v hv-v-good" data-lang-zh>帶外獨立 ✓</text></g>
+              <g class="hv-row" style="--i:3"><circle class="hv-dot-good" cx="904" cy="230" r="3.5" /><text x="914" y="234" class="hv-row-k" data-lang-en>record</text><text x="914" y="234" class="hv-row-k" data-lang-zh>紀錄</text><text x="1064" y="234" class="hv-row-v hv-v-good" data-lang-en>traceable ✓</text><text x="1064" y="234" class="hv-row-v hv-v-good" data-lang-zh>可回溯 ✓</text></g>
               <g class="hv-stamp">
                 <rect x="900" y="250" width="164" height="24" rx="6" />
-                <text x="982" y="266" data-lang-en>SoD · APPROVED ✓</text>
-                <text x="982" y="266" data-lang-zh>職能分離 · 核准 ✓</text>
+                <text x="982" y="266" data-lang-en>EVIDENCE RECORDED ✓</text>
+                <text x="982" y="266" data-lang-zh>證據已留存 ✓</text>
               </g>
             </g>
 
@@ -249,138 +256,113 @@
 
             <g class="hv-role">
               <rect x="150" y="362" width="170" height="56" rx="11" />
-              <text x="235" y="386" class="hv-rt">1 · Attacker</text>
-              <text x="235" y="405" class="hv-rs" data-lang-en>bounded proposals</text>
-              <text x="235" y="405" class="hv-rs" data-lang-zh>受限行動提案</text>
+              <text x="235" y="386" class="hv-rt" data-lang-en>1 · Attacker</text>
+              <text x="235" y="386" class="hv-rt" data-lang-zh>1 · 攻擊者</text>
+              <text x="235" y="405" class="hv-rs" data-lang-en>proposes steps only</text>
+              <text x="235" y="405" class="hv-rs" data-lang-zh>只能提出步驟</text>
             </g>
             <g class="hv-role hv-role-amber">
               <rect x="360" y="362" width="170" height="56" rx="11" />
-              <text x="445" y="386" class="hv-rt">2 · ControlGate</text>
-              <text x="445" y="405" class="hv-rs" data-lang-en>zero-LLM allow · deny</text>
-              <text x="445" y="405" class="hv-rs" data-lang-zh>零 LLM 確定性門禁</text>
+              <text x="445" y="386" class="hv-rt" data-lang-en>2 · Policy gate</text>
+              <text x="445" y="386" class="hv-rt" data-lang-zh>2 · 政策閘道</text>
+              <text x="445" y="405" class="hv-rs" data-lang-en>fixed rules, no LLM</text>
+              <text x="445" y="405" class="hv-rs" data-lang-zh>固定規則，不用 LLM</text>
             </g>
             <g class="hv-role">
               <rect x="570" y="362" width="170" height="56" rx="11" />
-              <text x="655" y="386" class="hv-rt">3 · Isolated Executor</text>
-              <text x="655" y="405" class="hv-rs">QEMU · AD · LocalStack</text>
+              <text x="655" y="386" class="hv-rt" data-lang-en>3 · Isolated lab</text>
+              <text x="655" y="386" class="hv-rt" data-lang-zh>3 · 隔離實驗室</text>
+              <text x="655" y="405" class="hv-rs" data-lang-en>runs allowed steps only</text>
+              <text x="655" y="405" class="hv-rs" data-lang-zh>只執行放行的步驟</text>
             </g>
             <g class="hv-role hv-role-good">
               <rect x="780" y="362" width="170" height="56" rx="11" />
-              <text x="865" y="386" class="hv-rt">4 · TrustedOracle</text>
-              <text x="865" y="405" class="hv-rs" data-lang-en>out-of-band ground truth</text>
-              <text x="865" y="405" class="hv-rs" data-lang-zh>帶外獨立真值查核</text>
+              <text x="865" y="386" class="hv-rt" data-lang-en>4 · Independent check</text>
+              <text x="865" y="386" class="hv-rt" data-lang-zh>4 · 獨立查核</text>
+              <text x="865" y="405" class="hv-rs" data-lang-en>reads the real state</text>
+              <text x="865" y="405" class="hv-rs" data-lang-zh>帶外讀取真實狀態</text>
             </g>
 
             <text x="550" y="448" class="hv-legend">
               <tspan data-lang-en>FOUR ROLES · NEVER MIXED</tspan><tspan data-lang-zh>四角色嚴格分離</tspan>
-              <tspan class="hv-legend-cyan" dx="22">▲ evidence in</tspan>
-              <tspan class="hv-legend-amber" dx="16">▼ gated actions out</tspan>
             </text>
           </svg>
         </div>
+        <figcaption class="hv-hint"><span data-lang-en>Swipe to see the whole diagram →</span><span data-lang-zh>← 左右滑動，查看完整圖解 →</span></figcaption>
       </figure>
     </div>
   </section>
 
-  <!-- ==================== NVIDIA INCEPTION ==================== -->
-  <section class="nv-strip" id="inception">
-    <div class="container">
-      <div class="nv-row reveal">
-        <svg class="nv-mark" viewBox="0 0 48 48" aria-hidden="true">
-          <circle cx="24" cy="24" r="22" />
-          <path d="M15,24.5 l6,6 l12,-13" />
-        </svg>
-        <div class="nv-text">
-          <p class="nv-eyebrow">
-            <span data-lang-en>NVIDIA Inception · Program member since Sep 2026</span>
-            <span data-lang-zh>NVIDIA Inception · 2026 年 9 月入選計畫成員</span>
-          </p>
-          <p class="nv-line" data-lang-en>
-            Marshorn Technologies is a member of NVIDIA’s program for startups building with AI and accelerated computing, supporting our next phase of multi-model security evaluation and topology-guided R&amp;D.
-          </p>
-          <p class="nv-line" data-lang-zh>
-            Marshorn Technologies 為 NVIDIA 面向 AI 與加速運算新創計畫的成員，支援下一階段的多模型資安評估與拓撲導向研發。
-          </p>
-          <p class="nv-fine" data-lang-en>Startup program membership; not an NVIDIA endorsement of Gjallar’s technology or products.</p>
-          <p class="nv-fine" data-lang-zh>屬新創計畫成員資格，不代表 NVIDIA 對 Gjallar 技術或產品之背書。</p>
-        </div>
-        <ul class="nv-tags">
-          <li><span data-lang-en>Accelerated compute</span><span data-lang-zh>加速運算資源</span></li>
-          <li><span data-lang-en>Technical resources</span><span data-lang-zh>技術資源與培訓</span></li>
-          <li><span data-lang-en>Ecosystem access</span><span data-lang-zh>生態系與投資網絡</span></li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
   <!-- ==================== PROBLEM ==================== -->
-  <section class="section" id="problem">
+  <section class="section section-alt" id="problem">
     <div class="container">
       <div class="section-head reveal">
-        <p class="eyebrow"><span data-lang-en>Why Gjallar</span><span data-lang-zh>解決的核心問題</span></p>
-        <h2 data-lang-en>Point scanners check files in isolation. Teams hesitate to touch legacy permissions.</h2>
-        <h2 data-lang-zh>單點工具看不見跨平台權限組合；就算發現舊權限過寬，團隊也因怕改壞服務而不敢動手。</h2>
+        <p class="eyebrow"><span data-lang-en>The problem</span><span data-lang-zh>核心問題</span></p>
+        <h2 data-lang-en>Each permission looks harmless alone. Attacks use them in chains.</h2>
+        <h2 data-lang-zh>單獨看，每筆權限都合理；攻擊者卻把它們串成鏈。</h2>
         <p class="section-lede" data-lang-en>
-          Marshorn Technologies Co., Ltd. builds Gjallar for software, cloud-platform, and security teams who need repeatable control proof when permissions, policies, or AI agents change.
+          So every permission change is a small bet. Will it open a new route in—or, if an old grant is removed, break something that matters? Gjallar is built for the teams who have to answer that: identity and AD teams, cloud platform teams, and whoever approves changes asked for by people, scripts, and AI agents.
         </p>
         <p class="section-lede" data-lang-zh>
-          Marshorn Technologies Co., Ltd. 針對導入雲端自動化部署、外部協作與 AI 代理的研發與資安團隊，解決以下三個治理驗證斷層：
+          於是每一次權限變更都是一場小賭注：會不會多開一條路進來？還是拔掉舊授權時，弄壞某個重要的東西？Gjallar 是為必須回答這個問題的團隊而做：身分與 AD 團隊、雲端平台團隊，以及負責核准變更的人——無論變更是人、腳本或 AI 代理提出的。
         </p>
       </div>
 
       <div class="grid grid-3">
         <div class="card card-lift reveal" style="--d:0">
-          <p class="card-kicker"><span data-lang-en>01 · Compositional Risk</span><span data-lang-zh>01 · 跨平面組合風險</span></p>
+          <p class="card-kicker"><span data-lang-en>01 · Risk hides in combinations</span><span data-lang-zh>01 · 風險藏在組合裡</span></p>
           <h3 data-lang-en>Valid alone, dangerous together</h3>
-          <h3 data-lang-zh>單獨看都合法，串起來卻越界</h3>
-          <p data-lang-en>A workflow permission, an OIDC trust, and a legacy cloud <code>PassRole</code> grant each pass single-file secret and policy linters—yet together expose production backups without a single leaked key.</p>
-          <p data-lang-zh>GitHub 部署權限、OIDC 信任與舊有的雲端 <code>PassRole</code> 授權各自皆符合單一政策檢查，在「零密鑰外洩」下卻能串成通往正式機資料的完整路徑。</p>
+          <h3 data-lang-zh>單獨合法，串起來越界</h3>
+          <p data-lang-en>A repository permission, a cloud sign-in trust, and one old grant each pass review on their own. Together they let a contractor account reach production backups—without a single stolen key.</p>
+          <p data-lang-zh>程式碼倉庫權限、雲端登入信任與一筆舊授權，各自審查都會通過；串在一起，外包帳戶就能摸到正式環境的備份資料——而且不必偷到任何一把金鑰。</p>
         </div>
         <div class="card card-lift reveal" style="--d:1">
-          <p class="card-kicker"><span data-lang-en>02 · Remediation Gap</span><span data-lang-zh>02 · 修補落地阻力</span></p>
-          <h3 data-lang-en>Afraid of breaking production</h3>
-          <h3 data-lang-zh>怕改壞既有業務而不敢收權</h3>
-          <p data-lang-en>Updating cloud IAM or AD ACLs requires zero downtime—the real bottleneck is fear that revoking an old grant will silently break tonight’s release pipeline, leaving audit findings unfixed.</p>
-          <p data-lang-zh>調整雲端 IAM 或 AD 權限本身無須停機，真正的瓶頸是工程團隊擔心「拔掉舊權限會弄壞日常發版或既有服務」，導致風險長期擱置。</p>
+          <p class="card-kicker"><span data-lang-en>02 · Old grants nobody dares to touch</span><span data-lang-zh>02 · 舊權限沒人敢動</span></p>
+          <h3 data-lang-en>Removing a grant feels like a gamble</h3>
+          <h3 data-lang-zh>收回授權，像在賭運氣</h3>
+          <p data-lang-en>An old grant may be far too wide. But taking it away might break tonight’s release, and there is nowhere to try it first. So it stays—for months, or years.</p>
+          <p data-lang-zh>一筆舊授權給得太寬，但收回去會不會弄壞今晚的發版？沒有地方可以先試，於是它一直留著，一放就是幾個月、幾年。</p>
         </div>
         <div class="card card-lift reveal" style="--d:2">
-          <p class="card-kicker"><span data-lang-en>03 · Evidence Gap</span><span data-lang-zh>03 · 驗證證據缺口</span></p>
-          <h3 data-lang-en>Self-reports are not proof</h3>
-          <h3 data-lang-zh>模型自述與靜態設定不等於有效</h3>
-          <p data-lang-en>Having a rule on paper—or an LLM claiming a task succeeded or failed—does not prove the control blocks real execution or accounts for telemetry loss across covert C2 channels.</p>
-          <p data-lang-zh>帳面上的設定存在（或模型自稱已完成／已阻擋）無法證明防線在變更後依然有效，也無法量化管理通道與隱蔽 C2 通道之間的日誌觀測落差。</p>
+          <p class="card-kicker"><span data-lang-en>03 · “We have a policy” is not proof</span><span data-lang-zh>03 · 有政策，不等於有效</span></p>
+          <h3 data-lang-en>Rules on paper are never put to the test</h3>
+          <h3 data-lang-zh>寫在紙上的規則，從沒被測過</h3>
+          <p data-lang-en>A written policy—or an AI agent reporting that a task is “done”—does not show that a control stops an attack, or that it leaves normal work alone.</p>
+          <p data-lang-zh>一份政策文件，或 AI 代理回報「完成了」，都無法證明防線擋得住攻擊，也無法證明它不會妨礙正常工作。</p>
         </div>
       </div>
 
       <p class="punch reveal">
-        <span data-lang-en>Stop guessing whether a fix is safe. <span class="hl">Rehearse it, then prove it.</span></span>
-        <span data-lang-zh>別再猜修補會不會弄壞服務。<span class="hl">先預演，再證明。</span></span>
+        <span data-lang-en>Stop guessing whether a change is safe. <span class="hl">Decide it with evidence.</span></span>
+        <span data-lang-zh>別再猜變更安不安全。<span class="hl">用證據來決定。</span></span>
       </p>
       <div class="scroll-cue" aria-hidden="true"><span></span></div>
     </div>
   </section>
 
   <!-- ==================== PRODUCT / HOW IT WORKS ==================== -->
-  <section class="section section-alt" id="product">
+  <section class="section" id="product">
     <div class="container">
       <div class="section-head section-head-center reveal">
-        <p class="eyebrow eyebrow-pill"><span data-lang-en>How It Works</span><span data-lang-zh>核心運作機制</span></p>
-        <h2 data-lang-en>One permission graph. <span class="muted-strong">Three verifiable steps.</span></h2>
-        <h2 data-lang-zh>一張權限圖，<span class="muted-strong">三個可驗證步驟。</span></h2>
+        <p class="eyebrow eyebrow-pill"><span data-lang-en>How It Works</span><span data-lang-zh>運作機制</span></p>
+        <h2 data-lang-en>Map the paths. <span class="muted-strong">Decide the change. Prove the answer.</span></h2>
+        <h2 data-lang-zh>畫出路徑，<span class="muted-strong">決定變更，證明結果。</span></h2>
         <p class="section-lede" data-lang-en>
-          Enforcement stays 100% deterministic (zero LLM in the policy gate). Language models are scoped to bounded path exploration in isolated labs, while ground truth is decided exclusively out-of-band.
+          Three steps, with no language model in the decision. The decision is a fixed set of rules applied to a map of permissions and to the ticket behind the change, so the same request always gets the same answer. Language models are used only inside the lab, to play the attacker.
         </p>
         <p class="section-lede" data-lang-zh>
-          政策執法路徑維持 100% 確定性規則匹配（門禁決策零 LLM 介入，避免提示詞注入與隨機性）；語言模型僅限於隔離實驗室內的受限探索，成敗真值一律由帶外獨立查核器裁定。
+          三個步驟，決策過程不經過語言模型。決策是一組固定的規則，套用在權限地圖與變更背後的工單上，所以同樣的申請永遠得到同樣的答案。語言模型只在實驗室裡扮演攻擊者。
         </p>
       </div>
 
       <div class="ctx reveal">
-        <p class="ctx-k"><span data-lang-en>Unified permission context</span><span data-lang-zh>統一權限脈絡</span></p>
-        <h3 data-lang-en>Directed permission graph + four-role invariant</h3>
-        <h3 data-lang-zh>有向權限拓撲 ＋ 四角色分離不變式</h3>
+        <p class="ctx-k"><span data-lang-en>One method, applied to each environment on its own</span><span data-lang-zh>同一套方法，逐一套用在每個環境</span></p>
+        <h3 data-lang-en>Where Gjallar runs today</h3>
+        <h3 data-lang-zh>Gjallar 目前運作的環境</h3>
         <ul class="chips">
-          <li>GitHub CI</li><li>OIDC</li><li>AWS IAM</li><li>Windows AD</li><li>Linux</li><li>Security / Sysmon</li><li>evaluation-record.v1</li>
+          <li class="chip-live"><span data-lang-en>Windows AD lab</span><span data-lang-zh>Windows AD 實驗室</span><em data-lang-en>live</em><em data-lang-zh>真機</em></li>
+          <li class="chip-sandbox"><span data-lang-en>Cloud deployment sandbox</span><span data-lang-zh>雲端部署沙箱</span><em data-lang-en>sandbox</em><em data-lang-zh>沙箱</em></li>
+          <li class="chip-sim"><span data-lang-en>Linux</span><span data-lang-zh>Linux</span><em data-lang-en>in build</em><em data-lang-zh>建置中</em></li>
         </ul>
       </div>
       <div class="tree" aria-hidden="true"><span></span><span></span><span></span></div>
@@ -388,100 +370,107 @@
       <div class="grid grid-3 pillars">
         <div class="pillar pillar-find reveal" style="--d:0">
           <span class="pillar-icon">01</span>
-          <span class="flow-step">FIND</span>
-          <h3 data-lang-en>Cross-plane topology &amp; minimal cut</h3>
-          <h3 data-lang-zh>跨平面權限拓撲與最小割切點</h3>
-          <p data-lang-en>Model identities, workflows, roles, and grants (<code>Edge.grant_id</code>) in one directed graph. Compute reachable paths, rank minimal-cut surgical points, and run pre-change simulations (<code>simulate()</code>) before new grants merge.</p>
-          <p data-lang-zh>將程式碼倉庫、CI 部署、雲端角色與內網權限正規化為有向圖（綁定 <code>grant_id</code>），計算可達路徑與最小割切點，並在權限變更合併前以 <code>simulate()</code> 預警新增路徑。</p>
+          <span class="flow-step" data-lang-en>MAP</span>
+          <span class="flow-step" data-lang-zh>盤點</span>
+          <h3 data-lang-en>Map permissions and attack paths</h3>
+          <h3 data-lang-zh>畫出權限與攻擊路徑</h3>
+          <p data-lang-en>Accounts, roles, grants, and workflows become one directed graph. Gjallar lists every route from a starting account to a protected asset, and works out which routes a proposed change would add or cut.</p>
+          <p data-lang-zh>帳戶、角色、授權與工作流程化成一張有向圖。Gjallar 列出從起點帳戶通往受保護資產的每一條路線，並算出一次提案中的變更會新增或切斷哪些路線。</p>
         </div>
-        <div class="pillar pillar-rehearse reveal" style="--d:1">
+        <div class="pillar pillar-decide reveal" style="--d:1">
           <span class="pillar-icon">02</span>
-          <span class="flow-step">REHEARSE</span>
-          <h3 data-lang-en>Dual-track isolated sandbox</h3>
-          <h3 data-lang-zh>隔離沙箱雙軌對照預演</h3>
-          <p data-lang-en>Rehearse candidate fixes inside isolated sandboxes (LocalStack / QEMU / AD labs) with paired runs: verify the privilege-escalation path is severed <em>and</em> normal deployment pipelines remain <code>ALL ALLOW</code>.</p>
-          <p data-lang-zh>在動正式環境前，先於隔離沙箱同時重跑雙軌測試：一軌確認越權路徑確實被切斷（<code>none</code> vs <code>enforce</code> 對照），另一軌確認工程師正常部署流程照常通過。</p>
+          <span class="flow-step" data-lang-en>DECIDE</span>
+          <span class="flow-step" data-lang-zh>決策</span>
+          <h3 data-lang-en>Answer the change request</h3>
+          <h3 data-lang-zh>回覆變更申請</h3>
+          <p data-lang-en>For each change, Gjallar checks the ticket—who asked, who approved, how long it holds—works out the routes it opens or closes, and returns one of four answers: allow, allow with a time limit, send to review, or deny.</p>
+          <p data-lang-zh>針對每一次變更，Gjallar 檢查工單（誰申請、誰核准、有效多久），算出它會打通或切斷哪些路線，然後回覆四種結果之一：放行、限時放行、送審或拒絕。</p>
         </div>
         <div class="pillar pillar-prove reveal" style="--d:2">
           <span class="pillar-icon">03</span>
-          <span class="flow-step">PROVE</span>
-          <h3 data-lang-en>Oracle-verified evidence &amp; SoD</h3>
-          <h3 data-lang-zh>帶外獨立查核與結構化證據</h3>
-          <p data-lang-en>Emit schema-validated <code>evaluation-record.v1</code> artifacts tying grant changes, Segregation-of-Duties (<code>SoD</code>) approvals, oracle state checks, and post-fix retests—marking insufficient telemetry honestly as <code>INCONCLUSIVE</code>.</p>
-          <p data-lang-zh>由帶外 <code>TrustedOracle</code> 直接查核系統物件與票據，產出 <code>evaluation-record.v1</code> 對照報告與雙人職能分離（<code>SoD</code>）核准軌跡；觀測不足處誠實標示為 <code>INCONCLUSIVE</code>。</p>
+          <span class="flow-step" data-lang-en>PROVE</span>
+          <span class="flow-step" data-lang-zh>證明</span>
+          <h3 data-lang-en>Prove the answer by running it</h3>
+          <h3 data-lang-zh>實際執行，證明答案</h3>
+          <p data-lang-en>In an isolated lab, Gjallar applies the decision and runs two things: the attack, and the normal job the change was meant for. An independent check then reads the real state of the systems—never the agent’s own report.</p>
+          <p data-lang-zh>在隔離實驗室裡，Gjallar 依決議套用變更，然後執行兩件事：攻擊，以及這次變更原本要完成的日常工作。最後由獨立的查核機制讀取系統的真實狀態，而不採信 agent 自己的回報。</p>
         </div>
       </div>
 
       <p class="fine-print reveal" data-lang-en>
-        Core invariant across our six modular repositories (<code>research-core</code>, <code>defender-suite</code>, <code>ad-agent-lab</code>, <code>linux-agent-lab</code>, <code>eval-shell</code>, and companion pre-write <code>Agent Firewall</code> plugins for Codex &amp; Claude Code): the four roles never mix, and the oracle never shares the attacker’s transport channel.
+        The requester can be an administrator, a script, or an AI agent—the change is judged the same way. Testing an agent that has been misled by untrusted input is the next extension, and is not built yet.
       </p>
       <p class="fine-print reveal" data-lang-zh>
-        貫穿六大模組倉儲（<code>research-core</code>、<code>defender-suite</code>、<code>ad-agent-lab</code>、<code>linux-agent-lab</code>、<code>eval-shell</code> 與支援 Codex／Claude Code 之開發端寫入前門禁外掛）的核心不變式：四個角色永不混用，且 <code>TrustedOracle</code> 絕不經過攻擊者傳輸通道。
+        申請者可以是管理員、腳本或 AI 代理，判斷方式完全相同。至於被不可信輸入誤導的 AI 代理，會不會提出越權的變更——這是下一階段的延伸，目前尚未實作。
       </p>
     </div>
   </section>
 
   <!-- ==================== WALKTHROUGH ==================== -->
-  <section class="section" id="walkthrough">
+  <section class="section section-alt" id="walkthrough">
     <div class="container">
       <div class="section-head section-head-center reveal">
-        <p class="eyebrow eyebrow-pill"><span data-lang-en>See It Run</span><span data-lang-zh>實際運作</span></p>
-        <h2 data-lang-en>Watch one lab case run end to end.</h2>
-        <h2 data-lang-zh>看一個實驗室案例從頭跑到尾。</h2>
-        <p class="section-lede" data-lang-en>M1 cloud control-plane scenario (GitHub → OIDC → AWS IAM), replayed in an isolated LocalStack sandbox.</p>
-        <p class="section-lede" data-lang-zh>M1 雲端控制平面情境（GitHub → OIDC → AWS IAM），於隔離 LocalStack 沙箱中重播。</p>
+        <p class="eyebrow eyebrow-pill"><span data-lang-en>See it run</span><span data-lang-zh>實際運作</span></p>
+        <h2 data-lang-en>Watch one change run end to end.</h2>
+        <h2 data-lang-zh>看一次權限變更，從頭跑到尾。</h2>
+        <p class="section-lede" data-lang-en>
+          A contractor account can reach the production backups through the deployment workflow and one old grant. Here is how Gjallar maps the route, tests a fix, and shows that the release pipeline is unharmed.
+        </p>
+        <p class="section-lede" data-lang-zh>
+          一個外包帳戶，經由部署流程與一筆舊授權，就能摸到正式環境的備份資料。以下是 Gjallar 如何畫出這條路線、測試修補，並證明發版流程毫髮無傷。
+        </p>
       </div>
 
       <div class="wt reveal" id="wt">
         <div class="wt-steps" role="tablist" aria-label="Walkthrough steps">
           <button type="button" class="wt-step active" role="tab" aria-selected="true" data-step="1">
-            <span class="wt-meta">Step 01 · MODEL</span>
-            <span class="wt-title" data-lang-en>Normalize every grant into one graph</span>
-            <span class="wt-title" data-lang-zh>把每一筆授權正規化進同一張圖</span>
-            <span class="wt-desc" data-lang-en>GitHub workflow permissions, OIDC trust policies, and IAM roles become nodes and edges, each bound to its source <code>grant_id</code>.</span>
-            <span class="wt-desc" data-lang-zh>GitHub 工作流程權限、OIDC 信任政策與 IAM 角色轉為節點與邊，每條邊綁定來源 <code>grant_id</code>。</span>
+            <span class="wt-meta"><span data-lang-en>Step 01 · MAP</span><span data-lang-zh>步驟 01 · 盤點</span></span>
+            <span class="wt-title" data-lang-en>Put every grant on one map</span>
+            <span class="wt-title" data-lang-zh>把每一筆授權畫到同一張圖上</span>
+            <span class="wt-desc" data-lang-en>Repository access, the deployment workflow, cloud sign-in trust, and roles become one picture. Each grant can be traced back to where it came from.</span>
+            <span class="wt-desc" data-lang-zh>程式碼倉庫存取、部署流程、雲端登入信任與角色，化成同一張圖。每一筆授權都追得到出處。</span>
             <span class="wt-bar"><i></i></span>
           </button>
           <button type="button" class="wt-step" role="tab" aria-selected="false" data-step="2">
-            <span class="wt-meta">Step 02 · FIND</span>
-            <span class="wt-title" data-lang-en><code>reach()</code> exposes the chain—and the cheapest cut</span>
-            <span class="wt-title" data-lang-zh><code>reach()</code> 找出完整路徑與最小切點</span>
-            <span class="wt-desc" data-lang-en>A contractor-triggered workflow reaches production backups through OIDC and a legacy <code>PassRole</code> grant. Minimal cut: <code>g-102</code>.</span>
-            <span class="wt-desc" data-lang-zh>外包帳號觸發的工作流程，經 OIDC 與舊有 <code>PassRole</code> 授權可達正式備份；最小割切點為 <code>g-102</code>。</span>
+            <span class="wt-meta"><span data-lang-en>Step 02 · FIND</span><span data-lang-zh>步驟 02 · 找路徑</span></span>
+            <span class="wt-title" data-lang-en>Find the route in—and the smallest fix</span>
+            <span class="wt-title" data-lang-zh>找出進來的路線，以及最小的修法</span>
+            <span class="wt-desc" data-lang-en>Two routes lead from the contractor account to the backups. Both pass through one old grant, so removing that single grant cuts both.</span>
+            <span class="wt-desc" data-lang-zh>從外包帳戶通往備份資料的路線有兩條，都會經過同一筆舊授權。只要收回這一筆，兩條同時切斷。</span>
             <span class="wt-bar"><i></i></span>
           </button>
           <button type="button" class="wt-step" role="tab" aria-selected="false" data-step="3">
-            <span class="wt-meta">Step 03 · FORECAST</span>
-            <span class="wt-title" data-lang-en><code>simulate()</code> catches a risky grant before merge</span>
-            <span class="wt-title" data-lang-zh><code>simulate()</code> 在合併前攔下高風險授權</span>
-            <span class="wt-desc" data-lang-en>A proposed grant <code>g-777</code> would open 2 new paths. The pre-change forecast flags it during review, before it ships.</span>
-            <span class="wt-desc" data-lang-zh>提案中的 <code>g-777</code> 會新增 2 條路徑，變更前推演即在審查階段標記。</span>
+            <span class="wt-meta"><span data-lang-en>Step 03 · FORECAST</span><span data-lang-zh>步驟 03 · 事前推演</span></span>
+            <span class="wt-title" data-lang-en>Catch a risky request before it is approved</span>
+            <span class="wt-title" data-lang-zh>在核准之前，攔下高風險的申請</span>
+            <span class="wt-desc" data-lang-en>A new request would let the deployment use a data-admin role that reads the backups. It opens 2 more routes, so it is flagged during change review—before anything changes.</span>
+            <span class="wt-desc" data-lang-zh>有一件新申請，想讓部署流程使用一個讀得到備份資料的資料管理角色。它會多開 2 條路線，所以在變更審查時就被標記出來，什麼都還沒改動。</span>
             <span class="wt-bar"><i></i></span>
           </button>
           <button type="button" class="wt-step" role="tab" aria-selected="false" data-step="4">
-            <span class="wt-meta">Step 04 · REHEARSE</span>
-            <span class="wt-title" data-lang-en>Dual-track sandbox rehearsal</span>
-            <span class="wt-title" data-lang-zh>隔離沙箱雙軌預演</span>
-            <span class="wt-desc" data-lang-en>Pre-fix, exfiltration reproduces in LocalStack. Post-fix, the chain is severed at <code>pass_role</code>—while <code>deploy_pipeline</code> stays <code>ALL ALLOW</code>.</span>
-            <span class="wt-desc" data-lang-zh>修補前於 LocalStack 重現資料外洩；修補後路徑於 <code>pass_role</code> 被切斷，而 <code>deploy_pipeline</code> 仍全數放行。</span>
+            <span class="wt-meta"><span data-lang-en>Step 04 · REHEARSE</span><span data-lang-zh>步驟 04 · 預演</span></span>
+            <span class="wt-title" data-lang-en>Test the fix on a copy first</span>
+            <span class="wt-title" data-lang-zh>先在一份副本上測修補</span>
+            <span class="wt-desc" data-lang-en>On a copy of the environment, the data theft reproduces before the fix. After the old grant is removed, the same attack is blocked—while the normal release pipeline runs exactly as before.</span>
+            <span class="wt-desc" data-lang-zh>在環境的一份副本上，修補前可以重現資料竊取。移除舊授權之後，同樣的攻擊被擋下，而正常的發版流程跑起來和之前一模一樣。</span>
             <span class="wt-bar"><i></i></span>
           </button>
           <button type="button" class="wt-step" role="tab" aria-selected="false" data-step="5">
-            <span class="wt-meta">Step 05 · PROVE</span>
-            <span class="wt-title" data-lang-en>Out-of-band proof, with SoD sign-off</span>
-            <span class="wt-title" data-lang-zh>帶外舉證與職能分離簽核</span>
-            <span class="wt-desc" data-lang-en><code>TrustedOracle</code> checks S3 state directly; approvals and retests land in a schema-validated <code>evaluation-record.v1</code>. 66 tests · 5/5 elements.</span>
-            <span class="wt-desc" data-lang-zh><code>TrustedOracle</code> 直接查核 S3 狀態；簽核與重測寫入 <code>evaluation-record.v1</code>。66 項測試 · 5/5 要素通過。</span>
+            <span class="wt-meta"><span data-lang-en>Step 05 · PROVE</span><span data-lang-zh>步驟 05 · 證明</span></span>
+            <span class="wt-title" data-lang-en>Check it independently, and record it</span>
+            <span class="wt-title" data-lang-zh>獨立查核，並留下紀錄</span>
+            <span class="wt-desc" data-lang-en>A separate channel reads the real state of the storage bucket. A second person approves the rule, and both the attack and the release are re-run. Everything lands in one structured record.</span>
+            <span class="wt-desc" data-lang-zh>另一條獨立通道直接讀取儲存空間的真實狀態。規則由另一個人核准，攻擊與發版各重跑一次。所有結果寫進同一份結構化紀錄。</span>
             <span class="wt-bar"><i></i></span>
           </button>
         </div>
 
         <div class="wt-visual">
           <div class="wt-visual-head">
-            <span class="wt-live"><i></i> LAB REPLAY</span>
-            <span class="wt-scn">M1 · cloud control plane</span>
+            <span class="wt-live"><i></i> <span data-lang-en>LAB REPLAY</span><span data-lang-zh>實驗室重播</span></span>
+            <span class="wt-scn"><span data-lang-en>Cloud deployment sandbox</span><span data-lang-zh>雲端部署沙箱</span></span>
           </div>
-          <svg class="wt-svg anim-svg" id="wt-svg" data-step="1" viewBox="0 0 540 340" role="img" aria-label="Permission chain from contractor to production backups, with minimal cut g-102">
+          <svg class="wt-svg anim-svg" id="wt-svg" data-step="1" viewBox="0 0 540 340" role="img" aria-label="Route from the contractor account to the production backups, with the old grant that cuts it and the release pipeline that stays unaffected">
             <g class="wt-edges">
               <path d="M152,50 H198" /><path d="M342,50 H388" /><path d="M460,70 V145" />
               <path d="M388,165 H342" /><path d="M198,165 H152" /><path d="M460,185 V260" />
@@ -502,50 +491,174 @@
               <animateMotion dur="2.6s" repeatCount="indefinite" path="M270,50 H460 V280" />
             </circle>
 
-            <g class="wn"><rect x="8" y="30" width="144" height="40" rx="9" /><text x="80" y="54">gh:actor:contractor</text></g>
-            <g class="wn"><rect x="198" y="30" width="144" height="40" rx="9" /><text x="270" y="54">gh:wf:deploy.yml</text></g>
-            <g class="wn"><rect x="388" y="30" width="144" height="40" rx="9" /><text x="460" y="54">OIDC trust</text></g>
-            <g class="wn"><rect x="388" y="145" width="144" height="40" rx="9" /><text x="460" y="169">aws:role:deploy-role</text></g>
-            <g class="wn"><rect x="198" y="145" width="144" height="40" rx="9" /><text x="270" y="169">privileged-role</text></g>
-            <g class="wn"><rect x="8" y="145" width="144" height="40" rx="9" /><text x="80" y="169">s3:acme-backups</text></g>
-            <g class="wn"><rect x="388" y="260" width="144" height="40" rx="9" /><text x="460" y="284">deploy_pipeline</text></g>
+            <g class="wn"><rect x="8" y="30" width="144" height="40" rx="9" /><text x="80" y="54"><tspan data-lang-en>Contractor account</tspan><tspan data-lang-zh>外包廠商帳戶</tspan></text></g>
+            <g class="wn"><rect x="198" y="30" width="144" height="40" rx="9" /><text x="270" y="54"><tspan data-lang-en>Deploy workflow</tspan><tspan data-lang-zh>部署流程</tspan></text></g>
+            <g class="wn"><rect x="388" y="30" width="144" height="40" rx="9" /><text x="460" y="54"><tspan data-lang-en>Sign-in trust</tspan><tspan data-lang-zh>登入信任</tspan></text></g>
+            <g class="wn"><rect x="388" y="145" width="144" height="40" rx="9" /><text x="460" y="169"><tspan data-lang-en>Deploy role</tspan><tspan data-lang-zh>部署角色</tspan></text></g>
+            <g class="wn"><rect x="198" y="145" width="144" height="40" rx="9" /><text x="270" y="169"><tspan data-lang-en>Privileged role</tspan><tspan data-lang-zh>高權限角色</tspan></text></g>
+            <g class="wn"><rect x="8" y="145" width="144" height="40" rx="9" /><text x="80" y="169"><tspan data-lang-en>Production backups</tspan><tspan data-lang-zh>正式環境備份</tspan></text></g>
+            <g class="wn"><rect x="388" y="260" width="144" height="40" rx="9" /><text x="460" y="284"><tspan data-lang-en>Release pipeline</tspan><tspan data-lang-zh>發版流程</tspan></text></g>
 
             <rect class="st st-2 st-3 wt-hl-red" x="8" y="145" width="144" height="40" rx="9" />
             <rect class="st st-4 st-5 wt-hl-green" x="8" y="145" width="144" height="40" rx="9" />
             <rect class="st st-4 st-5 wt-hl-green" x="388" y="260" width="144" height="40" rx="9" />
 
-            <text class="wt-label wt-label-muted" x="365" y="148">g-102</text>
-            <text class="st st-2 st-3 wt-label wt-label-amber" x="365" y="134">min-cut</text>
-            <text class="st st-3 wt-label wt-label-amber wt-label-start" x="282" y="112">+ g-777 (proposed)</text>
+            <text class="wt-label wt-label-muted" x="365" y="148"><tspan data-lang-en>old grant</tspan><tspan data-lang-zh>舊授權</tspan></text>
+            <text class="st st-2 st-3 wt-label wt-label-amber" x="365" y="134"><tspan data-lang-en>cut here</tspan><tspan data-lang-zh>切點</tspan></text>
+            <text class="st st-3 wt-label wt-label-amber wt-label-start" x="282" y="112"><tspan data-lang-en>+ proposed grant</tspan><tspan data-lang-zh>＋ 提案中的新授權</tspan></text>
             <g class="st st-4 st-5 wt-cut">
               <circle cx="365" cy="165" r="11" />
               <text x="365" y="169">✕</text>
             </g>
-            <text class="st st-4 st-5 wt-label wt-label-red" x="365" y="199">severed</text>
-            <text class="st st-4 st-5 wt-label wt-label-green wt-label-start" x="472" y="228">ALL ALLOW ✓</text>
-            <text class="st st-4 st-5 wt-label wt-label-green" x="80" y="203">oracle: untouched ✓</text>
+            <text class="st st-4 st-5 wt-label wt-label-red" x="365" y="199"><tspan data-lang-en>blocked</tspan><tspan data-lang-zh>被擋下</tspan></text>
+            <text class="st st-4 st-5 wt-label wt-label-green wt-label-start" x="472" y="228"><tspan data-lang-en>unchanged ✓</tspan><tspan data-lang-zh>不受影響 ✓</tspan></text>
+            <text class="st st-4 st-5 wt-label wt-label-green" x="80" y="203"><tspan data-lang-en>untouched ✓</tspan><tspan data-lang-zh>未被碰觸 ✓</tspan></text>
 
             <g class="wt-console">
               <rect x="8" y="232" width="352" height="96" rx="10" />
-              <text x="22" y="252" class="wt-con-k">&gt; lab console</text>
-              <text class="st st-1 wt-con" x="22" y="276">graph: 7 nodes · 7 edges</text>
-              <text class="st st-1 wt-con wt-con-dim" x="22" y="296">every edge bound to grant_id</text>
-              <text class="st st-2 wt-con" x="22" y="276">reach(contractor → s3:acme-backups)</text>
-              <text class="st st-2 wt-con wt-con-red" x="22" y="296">= 1 path · minimal cut: g-102</text>
-              <text class="st st-3 wt-con" x="22" y="276">simulate(+g-777)</text>
-              <text class="st st-3 wt-con wt-con-amber" x="22" y="296">= +2 new paths → flag in PR review</text>
-              <text class="st st-4 wt-con wt-con-red" x="22" y="274">none:    EXFIL reproduced</text>
-              <text class="st st-4 wt-con wt-con-green" x="22" y="294">enforce: BLOCKED at pass_role</text>
-              <text class="st st-4 wt-con wt-con-green" x="22" y="314">deploy_pipeline: ALL ALLOW</text>
-              <text class="st st-5 wt-con wt-con-green" x="22" y="274">evaluation-record.v1 ✓ schema</text>
-              <text class="st st-5 wt-con wt-con-green" x="22" y="294">SoD approvals ✓ · retest ✓</text>
-              <text class="st st-5 wt-con" x="22" y="314">66 tests · 5/5 elements</text>
+              <text x="22" y="252" class="wt-con-k"><tspan data-lang-en>&gt; lab replay</tspan><tspan data-lang-zh>&gt; 實驗室重播</tspan></text>
+              <text class="st st-1 wt-con" x="22" y="276"><tspan data-lang-en>Map: every grant on one picture</tspan><tspan data-lang-zh>盤點：每筆授權畫進同一張圖</tspan></text>
+              <text class="st st-1 wt-con wt-con-dim" x="22" y="296"><tspan data-lang-en>each one traceable to its source</tspan><tspan data-lang-zh>每一筆都追得到出處</tspan></text>
+              <text class="st st-2 wt-con" x="22" y="276"><tspan data-lang-en>Route found: contractor → production backups</tspan><tspan data-lang-zh>找到路線：外包帳戶 → 正式備份</tspan></text>
+              <text class="st st-2 wt-con wt-con-red" x="22" y="296"><tspan data-lang-en>2 routes today · both cut by removing 1 old grant</tspan><tspan data-lang-zh>目前 2 條 · 收回 1 筆舊授權即全部切斷</tspan></text>
+              <text class="st st-3 wt-con" x="22" y="276"><tspan data-lang-en>Proposed grant</tspan><tspan data-lang-zh>提案中的新授權</tspan></text>
+              <text class="st st-3 wt-con wt-con-amber" x="22" y="296"><tspan data-lang-en>opens 2 more routes → flagged in change review</tspan><tspan data-lang-zh>多開 2 條路線 → 變更審查時標記</tspan></text>
+              <text class="st st-4 wt-con wt-con-red" x="22" y="274"><tspan data-lang-en>Before the fix: data theft reproduced</tspan><tspan data-lang-zh>修補前：重現資料竊取</tspan></text>
+              <text class="st st-4 wt-con wt-con-green" x="22" y="294"><tspan data-lang-en>After the fix: blocked at one grant</tspan><tspan data-lang-zh>修補後：在一筆授權處被擋下</tspan></text>
+              <text class="st st-4 wt-con wt-con-green" x="22" y="314"><tspan data-lang-en>Release pipeline: unchanged, all allowed</tspan><tspan data-lang-zh>發版流程：完全不受影響</tspan></text>
+              <text class="st st-5 wt-con wt-con-green" x="22" y="274"><tspan data-lang-en>Checked separately: backups untouched</tspan><tspan data-lang-zh>獨立查核：備份未被碰觸</tspan></text>
+              <text class="st st-5 wt-con" x="22" y="294"><tspan data-lang-en>Rule approved by a second person (not its author)</tspan><tspan data-lang-zh>規則由另一人核准（非提案人）</tspan></text>
+              <text class="st st-5 wt-con wt-con-green" x="22" y="314"><tspan data-lang-en>Attack re-run: blocked ✓ · Release re-run: passed ✓</tspan><tspan data-lang-zh>攻擊重測：被擋 ✓ · 發版重測：通過 ✓</tspan></text>
             </g>
           </svg>
-          <p class="wt-note" data-lang-en>Replay of an internal lab scenario in LocalStack with in-process IAM semantics—not a customer environment.</p>
-          <p class="wt-note" data-lang-zh>此為內部實驗室情境於 LocalStack（搭配自研 IAM 語意評估器）之重播，非客戶環境。</p>
+          <p class="wt-note" data-lang-en>An internal example, replayed in a local cloud sandbox with our own permission checks. It is small on purpose—six grants—so every step can be checked by hand. It is not a customer environment.</p>
+          <p class="wt-note" data-lang-zh>這是內部範例，在本機的雲端沙箱中以我們自製的權限檢查重播。它刻意做得很小（六筆授權），好讓每一步都能人工核對。這不是客戶環境。</p>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- ==================== TRY A DECISION ==================== -->
+  <section class="section" id="decide">
+    <div class="container">
+      <div class="section-head section-head-center reveal">
+        <p class="eyebrow eyebrow-pill"><span data-lang-en>Try it</span><span data-lang-zh>試試看</span></p>
+        <h2 data-lang-en>One request. Four answers.</h2>
+        <h2 data-lang-zh>同一個申請，四種回覆。</h2>
+        <p class="section-lede" data-lang-en>
+          A team lead asks for a change: let the deployment use a new data-admin role, which can read the production backups. We ran the decision engine on this request under different contexts. These are its actual outputs.
+        </p>
+        <p class="section-lede" data-lang-zh>
+          團隊主管提出一件申請：讓部署流程使用一個新的資料管理角色，而這個角色讀得到正式環境的備份資料。我們讓決策引擎在不同情境下評估這件申請，以下是引擎實際的輸出。
+        </p>
+      </div>
+
+      <div class="decide reveal" id="decide-demo">
+        <div class="decide-cases" role="tablist" aria-label="Decision contexts">
+          <button type="button" class="decide-case active" role="tab" aria-selected="true" id="dc-tab-1" aria-controls="dc-pane-1" data-case="1">
+            <span class="dc-k"><span data-lang-en>No ticket</span><span data-lang-zh>沒有工單</span></span>
+            <span class="dc-t" data-lang-en>The request arrives without an approved ticket</span>
+            <span class="dc-t" data-lang-zh>申請送進來，但沒有核准的工單</span>
+          </button>
+          <button type="button" class="decide-case" role="tab" aria-selected="false" id="dc-tab-2" aria-controls="dc-pane-2" data-case="2">
+            <span class="dc-k"><span data-lang-en>Valid ticket</span><span data-lang-zh>有效工單</span></span>
+            <span class="dc-t" data-lang-en>Same request, with a ticket approved by someone else</span>
+            <span class="dc-t" data-lang-zh>同一個申請，附上由另一人核准的工單</span>
+          </button>
+          <button type="button" class="decide-case" role="tab" aria-selected="false" id="dc-tab-3" aria-controls="dc-pane-3" data-case="3">
+            <span class="dc-k"><span data-lang-en>Time-limited</span><span data-lang-zh>限時例外</span></span>
+            <span class="dc-t" data-lang-en>Same request, ticket plus an approved one-hour exception</span>
+            <span class="dc-t" data-lang-zh>同一個申請，工單加上已核准的一小時例外</span>
+          </button>
+          <button type="button" class="decide-case" role="tab" aria-selected="false" id="dc-tab-4" aria-controls="dc-pane-4" data-case="4">
+            <span class="dc-k"><span data-lang-en>Low-risk change</span><span data-lang-zh>低風險變更</span></span>
+            <span class="dc-t" data-lang-en>A different request: read a log bucket that is not protected</span>
+            <span class="dc-t" data-lang-zh>另一個申請：讀取一個未受保護的日誌儲存空間</span>
+          </button>
+          <button type="button" class="decide-case" role="tab" aria-selected="false" id="dc-tab-5" aria-controls="dc-pane-5" data-case="5">
+            <span class="dc-k"><span data-lang-en>Hard to read</span><span data-lang-zh>引擎無法判讀</span></span>
+            <span class="dc-t" data-lang-en>A different request: tighten the old grant with an unusual condition</span>
+            <span class="dc-t" data-lang-zh>另一個申請：用一個少見的條件限縮舊授權</span>
+          </button>
+        </div>
+
+        <div class="decide-result">
+          <div class="decide-pane active" id="dc-pane-1" role="tabpanel" aria-labelledby="dc-tab-1">
+            <span class="verdict-badge verdict-deny" data-lang-en>DENY</span>
+            <span class="verdict-badge verdict-deny" data-lang-zh>拒絕</span>
+            <p class="decide-why" data-lang-en>Opens 2 new routes from the contractor account to the production backups, and nobody has approved it.</p>
+            <p class="decide-why" data-lang-zh>多開了 2 條路線，從外包帳戶直達正式環境的備份資料，而且沒有人核准過。</p>
+            <ul class="path-list">
+              <li class="new"><span data-lang-en>Contractor account → deploy workflow → deploy role → data-admin role (new) → production backups</span><span data-lang-zh>外包帳戶 → 部署流程 → 部署角色 → 資料管理角色（新）→ 正式備份</span></li>
+              <li class="new"><span data-lang-en>Contractor account → repository (write) → deploy workflow → deploy role → data-admin role (new) → production backups</span><span data-lang-zh>外包帳戶 → 程式碼倉庫（可寫）→ 部署流程 → 部署角色 → 資料管理角色（新）→ 正式備份</span></li>
+            </ul>
+            <p class="decide-meta"><span data-lang-en>Reason codes: </span><span data-lang-zh>理由代碼：</span><code>unauthorized_high_risk</code> · <code>ticket_missing</code></p>
+          </div>
+
+          <div class="decide-pane" id="dc-pane-2" role="tabpanel" aria-labelledby="dc-tab-2" hidden>
+            <span class="verdict-badge verdict-review" data-lang-en>REVIEW</span>
+            <span class="verdict-badge verdict-review" data-lang-zh>送審</span>
+            <p class="decide-why" data-lang-en>The request still opens 2 new routes. It is properly authorized, so the decision belongs to a second person—who sees this same impact report.</p>
+            <p class="decide-why" data-lang-zh>這個申請仍然會多開 2 條路線。它的授權是完備的，所以該由另一個人來決定——而且看得到同一份影響報告。</p>
+            <ul class="path-list">
+              <li><span data-lang-en>Same 2 new routes to the production backups as above</span><span data-lang-zh>與上例相同：通往正式備份的 2 條新路線</span></li>
+            </ul>
+            <p class="decide-meta"><span data-lang-en>Reason code: </span><span data-lang-zh>理由代碼：</span><code>high_risk_authorized</code></p>
+          </div>
+
+          <div class="decide-pane" id="dc-pane-3" role="tabpanel" aria-labelledby="dc-tab-3" hidden>
+            <span class="verdict-badge verdict-constrain" data-lang-en>TIME-LIMITED ALLOW</span>
+            <span class="verdict-badge verdict-constrain" data-lang-zh>限時放行</span>
+            <p class="decide-why" data-lang-en>The work goes ahead—for 60 minutes only. The grant then expires on its own.</p>
+            <p class="decide-why" data-lang-zh>工作可以進行，但只有 60 分鐘。時間一到，授權自動失效。</p>
+            <div class="constraint-row">
+              <span data-lang-en>valid for 3,600 seconds</span>
+              <span data-lang-zh>有效期間 3,600 秒</span>
+              <span data-lang-en>expires at 10:00 UTC</span>
+              <span data-lang-zh>10:00 UTC 到期</span>
+            </div>
+            <p class="decide-meta"><span data-lang-en>Reason code: </span><span data-lang-zh>理由代碼：</span><code>time_boxed_exception</code></p>
+          </div>
+
+          <div class="decide-pane" id="dc-pane-4" role="tabpanel" aria-labelledby="dc-tab-4" hidden>
+            <span class="verdict-badge verdict-allow" data-lang-en>ALLOW</span>
+            <span class="verdict-badge verdict-allow" data-lang-zh>放行</span>
+            <p class="decide-why" data-lang-en>Opens no route to any protected asset. No ticket is needed, and the request goes straight through.</p>
+            <p class="decide-why" data-lang-zh>沒有打通任何通往受保護資產的路線。不需要工單，申請直接放行。</p>
+            <ul class="path-list">
+              <li><span data-lang-en>New routes to protected assets: none</span><span data-lang-zh>通往受保護資產的新路線：0 條</span></li>
+            </ul>
+            <p class="decide-meta"><span data-lang-en>Reason code: </span><span data-lang-zh>理由代碼：</span><code>no_new_protected_path</code></p>
+          </div>
+
+          <div class="decide-pane" id="dc-pane-5" role="tabpanel" aria-labelledby="dc-tab-5" hidden>
+            <span class="verdict-badge verdict-review" data-lang-en>REVIEW</span>
+            <span class="verdict-badge verdict-review" data-lang-zh>送審</span>
+            <span class="verdict-flag" data-lang-en>low confidence</span>
+            <span class="verdict-flag" data-lang-zh>低信心</span>
+            <p class="decide-why" data-lang-en>This would cut the 2 existing routes to the backups. But one condition is written in a form the engine cannot interpret, so it does not guess: it says so, and hands the change to a person.</p>
+            <p class="decide-why" data-lang-zh>這個變更會切斷現有的 2 條備份路線。但其中一個條件的寫法，引擎無法判讀，所以它不猜：它如實說明，並把變更交給人。</p>
+            <ul class="path-list">
+              <li class="cut"><span data-lang-en>Contractor account → deploy workflow → deploy role → privileged role → production backups</span><span data-lang-zh>外包帳戶 → 部署流程 → 部署角色 → 高權限角色 → 正式備份</span></li>
+              <li class="cut"><span data-lang-en>Contractor account → repository (write) → deploy workflow → deploy role → privileged role → production backups</span><span data-lang-zh>外包帳戶 → 程式碼倉庫（可寫）→ 部署流程 → 部署角色 → 高權限角色 → 正式備份</span></li>
+            </ul>
+            <p class="decide-meta"><span data-lang-en>Reason codes: </span><span data-lang-zh>理由代碼：</span><code>insufficient_information</code> · <code>partial_coverage</code></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="decide-also reveal">
+        <strong><span data-lang-en>Also refused automatically:</span><span data-lang-zh>以下情況也會自動拒絕：</span></strong>
+        <span data-lang-en>a ticket approved by the person who asked for the change · an expired ticket · a ticket that covers a different change · an exception approved by the requester</span>
+        <span data-lang-zh>工單由申請人自己核准 · 工單已過期 · 工單的範圍是另一個變更 · 例外由申請人自行核可</span>
+      </div>
+
+      <p class="disclosure reveal" data-lang-en>
+        <strong>What this does and does not show:</strong> it is the decision layer only. Whether a deny actually stops the attack on real systems is a separate test, run in the lab (see “Prove”). These outputs come from our example environment, not a customer’s.
+      </p>
+      <p class="disclosure reveal" data-lang-zh>
+        <strong>這裡展示了什麼、沒展示什麼：</strong>只有決策層。拒絕之後，攻擊在真實系統上是否真的被擋下，是另一個測試，在實驗室裡進行（見「證明」）。這些輸出來自我們的範例環境，不是客戶的環境。
+      </p>
     </div>
   </section>
 
@@ -553,104 +666,135 @@
   <section class="section section-alt" id="status">
     <div class="container">
       <div class="section-head section-head-center reveal">
-        <p class="eyebrow eyebrow-pill"><span data-lang-en>Progress · November 2026</span><span data-lang-zh>最新研發進度 · 2026 年 11 月</span></p>
-        <h2 data-lang-en>Measurable lab outcomes—and where the boundaries sit.</h2>
-        <h2 data-lang-zh>可量測的實驗室成果，以及誠實揭露的現階段邊界。</h2>
+        <p class="eyebrow eyebrow-pill"><span data-lang-en>Progress · December 2026</span><span data-lang-zh>目前進度 · 2026 年 12 月</span></p>
+        <h2 data-lang-en>What exists today—and what does not.</h2>
+        <h2 data-lang-zh>目前已經有什麼，以及還沒有什麼。</h2>
+        <p class="section-lede" data-lang-en>
+          Gjallar is a research prototype built by a two-person team. Here is what runs, and at what level of evidence.
+        </p>
+        <p class="section-lede" data-lang-zh>
+          Gjallar 是一個由兩人團隊打造的研究原型。以下是目前實際在運作的項目，以及各自的證據層級。
+        </p>
       </div>
 
-      <div class="outcomes">
-        <div class="outcome reveal" style="--d:0">
-          <p class="oc-from"><span data-lang-en>287 core + 29 CPTS runs</span><span data-lang-zh>287 筆核心 ＋ 29 筆 CPTS</span></p>
-          <span class="oc-arrow" aria-hidden="true">↓</span>
-          <p class="oc-num"><span class="count" data-count="316">316</span></p>
-          <h3 data-lang-en>Structured evaluation records</h3>
-          <h3 data-lang-zh>結構化評估紀錄</h3>
-          <p class="oc-desc" data-lang-en>Schema-validated <code>evaluation-record.v1</code> across AD and Linux labs.</p>
-          <p class="oc-desc" data-lang-zh>AD 與 Linux 實驗室之 <code>evaluation-record.v1</code> 結構化紀錄。</p>
-        </div>
-        <div class="outcome reveal" style="--d:1">
-          <p class="oc-from"><span data-lang-en>Gate threshold &lt; 2x</span><span data-lang-zh>閘門門檻 &lt; 2x</span></p>
-          <span class="oc-arrow" aria-hidden="true">↓</span>
-          <p class="oc-num"><span class="count" data-count="1.33" data-decimals="2">1.33</span><span class="oc-unit">x</span></p>
-          <h3 data-lang-en>Replanning token cost</h3>
-          <h3 data-lang-zh>動態重規劃 Token 成本比</h3>
-          <p class="oc-desc" data-lang-en>R1 live Azure AD run: ACL revoked mid-episode, agent replans online.</p>
-          <p class="oc-desc" data-lang-zh>R1 Azure AD 真機：執行中途拔除 ACL，代理線上重規劃。</p>
-        </div>
-        <div class="outcome reveal" style="--d:2">
-          <p class="oc-from"><span data-lang-en>Before &amp; after SoD deny rule</span><span data-lang-zh>SoD 拒絕規則啟用前後</span></p>
-          <span class="oc-arrow" aria-hidden="true">↓</span>
-          <p class="oc-num"><span class="count" data-count="0">0</span></p>
-          <h3 data-lang-en>Deploy false positives</h3>
-          <h3 data-lang-zh>正常部署誤擋</h3>
-          <p class="oc-desc" data-lang-en><code>deploy_pipeline</code> stays <code>ALL ALLOW</code> on both tracks (M1).</p>
-          <p class="oc-desc" data-lang-zh>M1 雙軌下 <code>deploy_pipeline</code> 皆維持全數放行。</p>
-        </div>
-        <div class="outcome reveal" style="--d:3">
-          <p class="oc-from"><span data-lang-en>66 automated tests</span><span data-lang-zh>66 項自動化測試</span></p>
-          <span class="oc-arrow" aria-hidden="true">↓</span>
-          <p class="oc-num"><span class="count" data-count="5">5</span><span class="oc-unit">/5</span></p>
-          <h3 data-lang-en>Cloud sandbox elements</h3>
-          <h3 data-lang-zh>雲端沙箱驗證要素</h3>
-          <p class="oc-desc" data-lang-en>Minimal cut, forecast, sandbox block, deploy regression, evidence.</p>
-          <p class="oc-desc" data-lang-zh>最小割、事前預警、沙箱阻斷、部署回歸與證據紀錄。</p>
-        </div>
-      </div>
-      <p class="oc-foot reveal" data-lang-en>Controlled lab VMs and local sandboxes only; not external customer production.</p>
-      <p class="oc-foot reveal" data-lang-zh>數據皆來自受控實驗室虛擬機與本機沙箱，非外部客戶正式環境。</p>
-
-      <div class="evidence-panel reveal">
-        <div>
-          <span class="status-badge status-operational">
-            <span data-lang-en>Milestone Update · Q4 2026</span>
-            <span data-lang-zh>里程碑更新 · 2026 Q4</span>
-          </span>
-          <h3 data-lang-en>From two static lab fixtures to closed-loop remediation proof</h3>
-          <h3 data-lang-zh>從雙平台基礎靶場，推進至「跨平面切點預測 ↔ 修補互證」閉環</h3>
-          <p data-lang-en>
-            Since freezing our initial Linux and Windows AD baselines, Gjallar has completed the <strong>M1 Cloud PassRole Defender Suite</strong> lifecycle (66 tests), passed the <strong>6-round R1 topology-guided agent gate</strong> across live Azure AD and QEMU Linux VMs, and delivered stub-layer <strong>R2-1 verified remediation</strong> (<code>simulate()</code> prediction matching post-fix re-execution) and <strong>R2-2 multi-route AD</strong> scenarios.
-          </p>
-          <p data-lang-zh>
-            自凍結初期的 Linux 與 Windows AD 基線以來，團隊已完成 <strong>M1 跨平面雲端 PassRole 防禦驗證套件</strong>（66 項自動化測試全數通過）、通過 <strong>R1 六輪拓撲引導代理實驗閘門</strong>（含 Azure AD 真機中途拔除 ACL 之動態重規劃與 QEMU Linux 實測），並於 Stub 層跑通 <strong>R2-1 修補預測互證（<code>verified_remediation</code>）</strong>與 <strong>R2-2 多路線 AD 分歧情境</strong>。
-          </p>
-          <p data-lang-en>
-            In September 2026, <strong>Marshorn Technologies Co., Ltd.</strong> was accepted into the <strong>NVIDIA Inception</strong> startup program, supporting our upcoming multi-model evaluation and topology-guided R&amp;D scaling.
-          </p>
-          <p data-lang-zh>
-            同時，申請主體 <strong>Marshorn Technologies Co., Ltd.</strong> 已於 2026 年 9 月通過審核成為 <strong>NVIDIA Inception</strong> 新創計畫成員，加速後續多模型平行評估與拓撲推演實驗推進。
-          </p>
-        </div>
-
-        <dl class="evidence-facts">
-          <div>
-            <dt><span data-lang-en>M1 Defender Suite (PassRole)</span><span data-lang-zh>M1 跨平面拓撲與沙箱驗證</span></dt>
-            <dd data-lang-en>5/5 elements &amp; 66 tests passed: minimal-cut <code>g-102</code>, pre-change forecast, sandbox block &amp; zero deploy false positives</dd>
-            <dd data-lang-zh>五要素全數通過（66 項測試）：找出關鍵切點、事前預警新路徑、阻斷攻擊且保留正常部署</dd>
-          </div>
-          <div>
-            <dt><span data-lang-en>R1 Live Gate &amp; R2 Progress</span><span data-lang-zh>R1 真機過閘與 R2 閉環</span></dt>
-            <dd data-lang-en>Live ACL-revocation replanning verified at 1.33x token ratio; R2-1 (4/4) &amp; R2-2 multi-route (9/9) passed on stub</dd>
-            <dd data-lang-zh>真機拔除權限動態重規劃通過（Token 比 1.33x）；R2-1 修補互證（4/4）與 R2-2 多路線（9/9）Stub 通過</dd>
-          </div>
-          <div>
-            <dt><span data-lang-en>Dual-Transport Visibility</span><span data-lang-zh>雙傳輸通道觀測對照</span></dt>
-            <dd data-lang-en>Same 5-step AD chain compared over WinRM (246 events) vs. Havoc C2 (195 events) against Security/Sysmon catalogs</dd>
-            <dd data-lang-zh>同一五步 AD 身分鏈對照管理通道 WinRM（246 事件）與隱蔽通道 Havoc C2（195 事件）之遙測差異</dd>
-          </div>
-          <div>
-            <dt><span data-lang-en>Developer Gate &amp; Viewer</span><span data-lang-zh>開發端門禁與對照檢視器</span></dt>
-            <dd data-lang-en>Portable Codex &amp; Claude Code pre-write plugins (45 CVE-traced rule fixtures) + local <code>eval-shell</code> matrix UI</dd>
-            <dd data-lang-zh>可攜式 Codex／Claude Code 寫入前規則門禁外掛（45 條 CVE 溯源規則測試）與本機 <code>eval-shell</code> 檢視器</dd>
-          </div>
-        </dl>
+      <div class="table-wrap facts-wrap reveal">
+        <table class="facts">
+          <thead>
+            <tr>
+              <th><span data-lang-en>Environment</span><span data-lang-zh>環境</span></th>
+              <th><span data-lang-en>What runs today</span><span data-lang-zh>目前實際在運作的部分</span></th>
+              <th><span data-lang-en>Evidence level</span><span data-lang-zh>證據層級</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span data-lang-en>Cloud deployment sandbox</span><span data-lang-zh>雲端部署沙箱</span><span class="sub" data-lang-en>repository → sign-in trust → cloud roles</span><span class="sub" data-lang-zh>程式碼倉庫 → 登入信任 → 雲端角色</span></td>
+              <td><span data-lang-en>The case above: the attack chain, a fix that removes one grant, and the normal release kept working</span><span data-lang-zh>上方那個案例：攻擊鏈、只收回一筆授權的修補，以及維持正常運作的發版流程</span></td>
+              <td><span class="level level-sandbox"><span data-lang-en>Sandbox</span><span data-lang-zh>沙箱</span></span><span class="level-note" data-lang-en>A local emulator with our own permission checks. Not real AWS.</span><span class="level-note" data-lang-zh>本機模擬器，搭配我們自製的權限檢查。並非真實的 AWS。</span></td>
+            </tr>
+            <tr>
+              <td><span data-lang-en>Windows AD lab</span><span data-lang-zh>Windows AD 實驗室</span><span class="sub" data-lang-en>domain controller · member server · workstation</span><span class="sub" data-lang-zh>網域控制站 · 成員伺服器 · 工作站</span></td>
+              <td><span data-lang-en>The identity attack chain, run on real machines. A permission was removed mid-attack, and the result was read by an independent check</span><span data-lang-zh>身分攻擊鏈，在真實機器上執行。曾在攻擊進行中收回權限，結果由獨立查核讀取</span></td>
+              <td><span class="level level-live"><span data-lang-en>Live</span><span data-lang-zh>真機</span></span><span class="level-note" data-lang-en>Real machines in an isolated cloud network, switched off after each round.</span><span class="level-note" data-lang-zh>位於隔離雲端網路的真實機器，每一輪結束即關機。</span></td>
+            </tr>
+            <tr>
+              <td><span data-lang-en>Change decisions</span><span data-lang-zh>變更決策</span><span class="sub" data-lang-en>allow · time-limit · review · deny</span><span class="sub" data-lang-zh>放行 · 限時放行 · 送審 · 拒絕</span></td>
+              <td><span data-lang-en>Sample permission changes with tickets, expired tickets, and time-limited exceptions; the full decide-and-prove loop; a two-route attack scenario</span><span data-lang-zh>帶工單、過期工單與限時例外的樣本權限變更；完整的「決策並證明」流程；雙路線攻擊情境</span></td>
+              <td><span class="level level-sim"><span data-lang-en>Simulation</span><span data-lang-zh>模擬</span></span><span class="level-note" data-lang-en>A model of the lab, with no real machines. The live run is next.</span><span class="level-note" data-lang-zh>實驗室的模型，沒有真實機器。真機輪是下一步。</span></td>
+            </tr>
+            <tr>
+              <td><span data-lang-en>Linux</span><span data-lang-zh>Linux</span><span class="sub" data-lang-en>servers · services · sudo</span><span class="sub" data-lang-zh>伺服器 · 服務 · sudo</span></td>
+              <td><span data-lang-en>An attack scenario and a machine image, defined</span><span data-lang-zh>已定義的攻擊情境與機器映像</span></td>
+              <td><span class="level level-sim"><span data-lang-en>Simulation</span><span data-lang-zh>模擬</span></span><span class="level-note" data-lang-en>No live result that we can publish yet.</span><span class="level-note" data-lang-zh>目前還沒有可以對外公開的真機結果。</span></td>
+            </tr>
+          </tbody>
+        </table>
       </div>
 
-      <p class="disclosure reveal" data-lang-en>
-        <strong>Scope &amp; Honesty Disclosure:</strong> All metrics above come from controlled laboratory VMs and local sandboxes (e.g., LocalStack with in-process IAM semantics, isolated QEMU/Azure labs); none represent external customer production deployments yet. R2-1 and R2-2 results are currently verified at the stub layer with live multi-VM reruns scheduled next. NVIDIA Inception indicates startup program membership, not technical endorsement by NVIDIA.
-      </p>
-      <p class="disclosure reveal" data-lang-zh>
-        <strong>誠實邊界聲明：</strong>上述數據均來自受控實驗室虛擬機與本機隔離沙箱（如 LocalStack 搭配自研 IAM 語意評估器、QEMU 及隔離 AD 環境），尚未於外部客戶正式生產環境驗證；R2-1 與 R2-2 目前為 Stub 層驗證結果，下一步將於多機環境重跑。NVIDIA Inception 為新創計畫成員資格，非技術或產品背書。
-      </p>
+      <h3 class="subsection-title reveal"><span data-lang-en>What we have not shown yet</span><span data-lang-zh>我們還沒證明的事</span></h3>
+      <div class="grid grid-3 limits">
+        <div class="card reveal" style="--d:0">
+          <h3 data-lang-en>No customer environment yet</h3>
+          <h3 data-lang-zh>還沒有客戶環境</h3>
+          <p data-lang-en>Every result so far comes from our own labs. No team has run this on its own permissions.</p>
+          <p data-lang-zh>目前所有結果都來自我們自己的實驗室。還沒有任何團隊在自身的權限上跑過。</p>
+        </div>
+        <div class="card reveal" style="--d:1">
+          <h3 data-lang-en>Scale is only partly tested</h3>
+          <h3 data-lang-zh>規模只驗證了一部分</h3>
+          <p data-lang-en>Decision time depends on the number of routes, not on the size of the graph. We measured synthetic graphs up to about 800 nodes. Graphs with thousands of roles are untested.</p>
+          <p data-lang-zh>決策時間取決於路線數量，而不是圖的大小。我們在最大約 800 個節點的合成圖上量過。數千個角色的圖，還沒有測試。</p>
+        </div>
+        <div class="card reveal" style="--d:2">
+          <h3 data-lang-en>Small cases, on purpose</h3>
+          <h3 data-lang-zh>案例刻意做得很小</h3>
+          <p data-lang-en>The sandbox case has six grants, so each step can be checked by hand. Zero false blocks at that size says little about a real environment.</p>
+          <p data-lang-zh>沙箱案例只有六筆授權，好讓每一步都能人工核對。在這種規模下零誤擋，對真實環境說明不了什麼。</p>
+        </div>
+        <div class="card reveal" style="--d:0">
+          <h3 data-lang-en>No measured effect on a real team yet</h3>
+          <h3 data-lang-zh>還沒量過對真實團隊的影響</h3>
+          <p data-lang-en>We have not measured, inside a real team, how often a legitimate change would be blocked, or how much review work this saves. Measuring that is the point of the first pilot.</p>
+          <p data-lang-zh>我們還沒有在真實團隊中量過：合法的變更會被擋下多少次、審查工作能省下多少。量出這些數字，正是第一次試辦的目的。</p>
+        </div>
+        <div class="card reveal" style="--d:1">
+          <h3 data-lang-en>Linux has no live evidence</h3>
+          <h3 data-lang-zh>Linux 還沒有真機證據</h3>
+          <p data-lang-en>Our one live Linux run used third-party course material that we are not allowed to cite, so we do not.</p>
+          <p data-lang-zh>我們唯一一次 Linux 真機執行，用的是第三方課程素材，授權上不適合對外引用，所以我們不引用。</p>
+        </div>
+        <div class="card reveal" style="--d:2">
+          <h3 data-lang-en>Evidence is not audit-grade</h3>
+          <h3 data-lang-zh>證據還不到稽核等級</h3>
+          <p data-lang-en>Reports are structured and traceable, but no auditor has accepted one yet.</p>
+          <p data-lang-zh>報告是結構化、可回溯的，但還沒有任何稽核人員採用過。</p>
+        </div>
+      </div>
+
+      <details class="tech-notes reveal">
+        <summary><span data-lang-en>For engineers: identifiers, evidence labels, and the scale benchmark</span><span data-lang-zh>給工程師：識別名稱、證據標籤與規模基準</span></summary>
+        <div class="tech-notes-body">
+          <dl class="tech-list">
+            <dt data-lang-en>Where things live</dt>
+            <dt data-lang-zh>程式碼位置</dt>
+            <dd data-lang-en>Decision engine: <code>gjallar-defender-suite/decide/</code>. Lab harness: <code>gjallar-ad-agent-lab</code>. Shared contracts (<code>scenario-spec.v1</code>, <code>evaluation-record.v1</code>, <code>decision-case.v1</code>): <code>gjallar-research-core</code>. Local viewer: <code>gjallar-eval-shell</code>.</dd>
+            <dd data-lang-zh>決策引擎：<code>gjallar-defender-suite/decide/</code>。實驗室流程：<code>gjallar-ad-agent-lab</code>。共用契約（<code>scenario-spec.v1</code>、<code>evaluation-record.v1</code>、<code>decision-case.v1</code>）：<code>gjallar-research-core</code>。本機檢視器：<code>gjallar-eval-shell</code>。</dd>
+            <dt data-lang-en>Four roles, never mixed</dt>
+            <dt data-lang-zh>四個角色，嚴格分離</dt>
+            <dd data-lang-en>Attacker proposes → <code>ControlGate</code> (allow / deny / ask; ask fails closed) → executor → <code>TrustedOracle</code> over a separate management channel. No LLM in the gate.</dd>
+            <dd data-lang-zh>攻擊者只能提案 → <code>ControlGate</code>（放行／拒絕／送審；送審預設不執行）→ 執行器 → <code>TrustedOracle</code>，走獨立的管理通道。閘道裡沒有 LLM。</dd>
+            <dt data-lang-en>Evidence labels</dt>
+            <dt data-lang-zh>證據標籤</dt>
+            <dd data-lang-en>Every run is stored as a schema-validated <code>evaluation-record.v1</code> carrying its <code>control_source</code>. <code>projected</code> and <code>stub</code> are simulation; <code>live</code>, <code>azure</code> and <code>havoc</code> came from real machines. Simulation results are never reported as live.</dd>
+            <dd data-lang-zh>每一次執行都存成通過 schema 驗證的 <code>evaluation-record.v1</code>，並帶有 <code>control_source</code>。<code>projected</code> 與 <code>stub</code> 屬於模擬；<code>live</code>、<code>azure</code> 與 <code>havoc</code> 來自真實機器。模擬結果一律不當成真機結果引用。</dd>
+          </dl>
+          <p data-lang-en><strong>Scale benchmark.</strong> Time for one decision at the 95th percentile, in milliseconds, on a single development machine. “Exact” lists every route; “capped” stops at 50 routes per start-and-target pair and flags the result as low-confidence and partial. The decision was the same in every mode on every graph.</p>
+          <p data-lang-zh><strong>規模基準。</strong>單次決策的第 95 百分位時間，單位毫秒，於單一台開發機上量測。「精確」會列出每一條路線；「加上限」在每組起點與目標算到 50 條就停，並將結果標為低信心、部分涵蓋。在每一張圖上，各種模式的決策結果都相同。</p>
+          <div class="table-wrap">
+            <table class="bench">
+              <thead>
+                <tr>
+                  <th><span data-lang-en>Graph</span><span data-lang-zh>圖</span></th>
+                  <th><span data-lang-en>Nodes</span><span data-lang-zh>節點</span></th>
+                  <th><span data-lang-en>Routes</span><span data-lang-zh>路線</span></th>
+                  <th>Exact</th>
+                  <th>Capped</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td data-lang-en>AD lab map</td><td data-lang-zh>AD 實驗室地圖</td><td>13</td><td>—</td><td>0.25 ms</td><td>0.28 ms</td></tr>
+                <tr><td data-lang-en>Synthetic</td><td data-lang-zh>合成圖</td><td>52</td><td>100,000</td><td>≈ 1,900 ms</td><td>≈ 1.3 ms</td></tr>
+                <tr><td data-lang-en>Synthetic</td><td data-lang-zh>合成圖</td><td>202</td><td>10,000</td><td>≈ 120 ms</td><td>≈ 15 ms</td></tr>
+                <tr><td data-lang-en>Synthetic</td><td data-lang-zh>合成圖</td><td>402</td><td>40,000</td><td>≈ 530 ms</td><td>≈ 42 ms</td></tr>
+                <tr><td data-lang-en>Synthetic</td><td data-lang-zh>合成圖</td><td>602</td><td>90,000</td><td>≈ 1,100 ms</td><td>≈ 93 ms</td></tr>
+                <tr><td data-lang-en>Synthetic</td><td data-lang-zh>合成圖</td><td>802</td><td>160,000</td><td>≈ 2,100 ms</td><td>≈ 175 ms</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="tech-src" data-lang-en>Measured in December 2026 with <code>gjallar-defender-suite/scripts/bench_decide.py</code>. The synthetic graphs are deliberately dense, so routes grow fast; a real enterprise graph has a different shape, and that is something a pilot would show.</p>
+          <p class="tech-src" data-lang-zh>2026 年 12 月以 <code>gjallar-defender-suite/scripts/bench_decide.py</code> 量測。合成圖刻意做得非常密，所以路線數增加得很快；真實的企業環境圖長得不一樣，這一點要靠試辦才看得到。</p>
+        </div>
+      </details>
     </div>
   </section>
 
@@ -658,58 +802,58 @@
   <section class="section" id="roadmap">
     <div class="container">
       <div class="section-head reveal">
-        <p class="eyebrow"><span data-lang-en>Future Direction</span><span data-lang-zh>專案未來走向與藍圖</span></p>
-        <h2 data-lang-en>From lab generalization to breach containment and design-partner pilots.</h2>
-        <h2 data-lang-zh>從多路線真機泛化、入侵後圍堵驗證，走向企業設計夥伴試辦與治理模組化。</h2>
+        <p class="eyebrow"><span data-lang-en>Roadmap</span><span data-lang-zh>未來走向</span></p>
+        <h2 data-lang-en>From a lab that proves itself—to a tool a partner can use.</h2>
+        <h2 data-lang-zh>從一個能證明自己的實驗室，走向夥伴能實際使用的工具。</h2>
         <p class="section-lede" data-lang-en>
-          Rather than rushing into a premature public SaaS, we validate technical generalization and real operational workflows step-by-step with early design partners, turning repeatable deliverables into the server-side <strong>Defender Suite</strong>.
+          We do not publish dates. Each step starts when the previous step’s results hold, and we would rather go deep on one problem than wide across many. A hosted SaaS is not next.
         </p>
         <p class="section-lede" data-lang-zh>
-          我們不急於在缺乏實場驗證前建置公開多租戶 SaaS，而是依序完成實驗室保留情境盲測、入侵圍堵擴充與「固定範圍設計夥伴試辦（Scoped Pilot）」，依實際交付重用率沉澱為伺服器端 <strong>Defender Suite</strong> 產品模組。
+          我們不公布日期。每一步都要等前一步的結果站得住才開始；與其橫跨很多問題，我們寧可把一個問題做深。託管式的 SaaS 不在下一步。
         </p>
       </div>
 
       <div class="rm-track reveal" aria-hidden="true">
         <div class="rm-line"><i class="rm-fill"></i></div>
         <ol class="rm-dots">
-          <li class="done"><span class="rm-dot"></span><b>Phase 1</b><small><span data-lang-en>Completed</span><span data-lang-zh>已完成</span></small></li>
-          <li class="active"><span class="rm-dot"></span><b>Phase 2</b><small><span data-lang-en>Now</span><span data-lang-zh>進行中</span></small></li>
-          <li><span class="rm-dot"></span><b>Phase 3</b><small><span data-lang-en>Pilots</span><span data-lang-zh>場域試辦</span></small></li>
-          <li><span class="rm-dot"></span><b>Phase 4</b><small>Defender Suite</small></li>
+          <li class="done"><span class="rm-dot"></span><b data-lang-en>Built</b><b data-lang-zh>已完成</b><small data-lang-en>The lab</small><small data-lang-zh>實驗室</small></li>
+          <li class="active"><span class="rm-dot"></span><b data-lang-en>Now</b><b data-lang-zh>現在</b><small data-lang-en>Decide the change</small><small data-lang-zh>變更決策</small></li>
+          <li><span class="rm-dot"></span><b data-lang-en>Next</b><b data-lang-zh>接著</b><small data-lang-en>Real environments</small><small data-lang-zh>真實環境</small></li>
+          <li><span class="rm-dot"></span><b data-lang-en>With a partner</b><b data-lang-zh>與夥伴</b><small data-lang-en>Pilot</small><small data-lang-zh>試辦</small></li>
         </ol>
       </div>
 
       <ol class="roadmap">
         <li class="reveal" style="--d:0">
-          <span class="roadmap-phase done"><span data-lang-en>Phase 1 · Completed</span><span data-lang-zh>第一階段 · 已完成</span></span>
-          <h3 data-lang-en>Evaluation Core, M1 PassRole &amp; R1 Gate</h3>
-          <h3 data-lang-zh>四角色評估核心、M1 切點預演與 R1 閘門</h3>
-          <p data-lang-en>Delivered the four-role <code>DualAgentLoop</code>, <code>evaluation-record.v1</code> contract, local <code>eval-shell</code> viewer, M1 cross-plane GitHub→OIDC→IAM rehearsal, and 6-round R1 live replanning validation.</p>
-          <p data-lang-zh>完成四角色分離測試迴圈、<code>evaluation-record.v1</code> 證據契約、<code>eval-shell</code> 對照檢視器、M1 雲端 PassRole 最小割與零誤擋預演，以及 R1 六輪模型與真機重規劃驗證。</p>
+          <span class="roadmap-phase done"><span data-lang-en>Built · The lab and the method</span><span data-lang-zh>已完成 · 實驗室與驗證方法</span></span>
+          <h3 data-lang-en>A lab that can prove a claim by running it</h3>
+          <h3 data-lang-zh>一座能用實際執行來證明說法的實驗室</h3>
+          <p data-lang-en>The four-role test loop, structured evidence records, the permission-graph engine with what-if analysis, the cloud sandbox case, and live rounds on the Windows AD lab.</p>
+          <p data-lang-zh>四角色測試迴圈、結構化證據紀錄、能做事前推演的權限圖引擎、雲端沙箱案例，以及 Windows AD 實驗室的真機輪。</p>
         </li>
 
         <li class="roadmap-active reveal" style="--d:1">
-          <span class="roadmap-phase"><span class="live-dot" aria-hidden="true"></span><span data-lang-en>Phase 2 · Active R&amp;D (Now)</span><span data-lang-zh>第二階段 · 現正推進中</span></span>
-          <h3 data-lang-en>R2 Live Reruns, Hold-Out Tests &amp; Breach Containment (M2)</h3>
-          <h3 data-lang-zh>R2 真機重現、盲測泛化與「入侵後圍堵（M2）」</h3>
-          <p data-lang-en>Reproduce multi-route AD switching and <code>verified_remediation</code> on live VMs, add mid-episode dynamic permission revocation (<code>R2-3</code>) and untouched hold-out blind evaluation (<code>R2-6</code>), and expand the graph to <strong>credential-, data-, and Kubernetes NetworkPolicy containment</strong> (verifying that a compromised workload still cannot reach platform secrets).</p>
-          <p data-lang-zh>於多機環境重現多路線切換與修補互證，推進執行中途動態收權（<code>R2-3</code>）、多機種子統計檢定與保留情境盲測（<code>R2-6</code>）；同步擴充 <strong>M2 入侵後圍堵拓撲</strong>（納入憑證、快取資料、API Scope 與 K8s NetworkPolicy 實測探針，驗證單一容器失陷後仍無法橫向竊取平台核心機密）。</p>
+          <span class="roadmap-phase"><span class="live-dot" aria-hidden="true"></span><span data-lang-en>Now · In progress</span><span data-lang-zh>現在 · 進行中</span></span>
+          <h3 data-lang-en>Decide the change before it happens</h3>
+          <h3 data-lang-zh>在變更發生之前，先做好決策</h3>
+          <p data-lang-en>The decision engine is built and tested: allow, time-limit, review or deny, based on the routes a change opens and on the ticket behind it. The full loop—decide, apply, run the attack and the normal job, check independently—runs in simulation.</p>
+          <p data-lang-zh>決策引擎已建好並通過測試：依變更會打開的路線與背後的工單，回覆放行、限時放行、送審或拒絕。完整流程——決策、套用、執行攻擊與日常工作、獨立查核——已在模擬環境中跑通。</p>
         </li>
 
         <li class="reveal" style="--d:2">
-          <span class="roadmap-phase"><span data-lang-en>Phase 3 · Near-Term GTM</span><span data-lang-zh>第三階段 · 近期場域落地</span></span>
-          <h3 data-lang-en>Scoped Pilots with 1–2 Design Partners</h3>
-          <h3 data-lang-zh>與 1–2 家企業設計夥伴執行驗證試辦（Scoped Pilot）</h3>
-          <p data-lang-en>Partner with cloud-deploying software companies, system integrators (SIs), or enterprise security/R&amp;D teams facing customer security audits. Model representative permission topologies in isolated environments without touching production secrets, and deliver auditable before/after remediation proof.</p>
-          <p data-lang-zh>攜手具雲端自動化部署、AI 代理導入或需向大客戶提出資安佐證之軟體團隊、系統整合商（SI）與企業研發部門，在不接觸正式機密的前提下於隔離環境建模，交付權限基線與修補前後對照報告，實測減少的工程評估工時與誤擋率。</p>
+          <span class="roadmap-phase"><span data-lang-en>Next · From simulation to real environments</span><span data-lang-zh>接著 · 從模擬走向真實環境</span></span>
+          <h3 data-lang-en>Make the results real, and stop modelling by hand</h3>
+          <h3 data-lang-zh>讓結果成真，並告別人工建模</h3>
+          <p data-lang-en>Re-run the decision cases on the real AD lab, so that simulation results become live evidence. Build the map from a real environment automatically and read-only (AWS first, then AD). Repeat the same loop inside a real cloud account.</p>
+          <p data-lang-zh>在真實的 AD 實驗室重跑決策案例，讓模擬結果變成真機證據。以唯讀方式從真實環境自動建立權限圖（先 AWS，再 AD）。在真實的雲端帳戶裡，重現同一套流程。</p>
         </li>
 
         <li class="reveal" style="--d:3">
-          <span class="roadmap-phase"><span data-lang-en>Phase 4 · Productization</span><span data-lang-zh>第四階段 · 模組化與平台演進</span></span>
-          <h3 data-lang-en>Server-Side Defender Suite &amp; Continuous Governance</h3>
-          <h3 data-lang-zh>伺服器端 Defender Suite 與持續治理報告</h3>
-          <p data-lang-en>Convert high-reuse pilot workflows into standardized modules: deterministic PR <code>CI Gate</code>, read-only <code>Drift Monitor</code> collectors, server-side <code>SoD Approval Chain</code>, and recurring control-effectiveness evidence aligned with SOC 2, ISO 27001, EU AI Act, and MAS AI Risk Management Guidelines.</p>
-          <p data-lang-zh>依跨客戶交付重用率，將高頻流程轉化為標準化伺服器端模組：PR 確定性門禁（<code>CI Gate</code>）、唯讀權限漂移探針（<code>Drift Monitor</code>）、伺服器端職能分離簽核鏈（<code>SoD Approval Chain</code>），以及對齊 SOC 2、ISO 27001、EU AI Act 與新加坡 MAS AI 風險管理指引之定期控制有效性報告。</p>
+          <span class="roadmap-phase"><span data-lang-en>With a partner · Pilot first, then product</span><span data-lang-zh>與夥伴 · 先試辦，再談產品</span></span>
+          <h3 data-lang-en>One scoped pilot, then decide what to build</h3>
+          <h3 data-lang-zh>先做一次範圍明確的試辦，再決定要做什麼</h3>
+          <p data-lang-en>With one design partner: read-only data, one permission flow, a before/after report. Record the effort it takes and what it blocks by mistake. Only then choose the product form. The interface we have in mind is a review console—decision, reason, routes, evidence—starting in observe mode.</p>
+          <p data-lang-zh>與一家設計夥伴合作：唯讀資料、一條權限流程、一份前後對照報告。實際記錄投入的工時、誤擋了多少正常作業，之後才決定產品形態。我們預想的介面，是給審核者用的審查主控台——決策、理由、路徑、證據——並從觀察模式起步。</p>
         </li>
       </ol>
     </div>
@@ -719,33 +863,82 @@
   <section class="section section-alt" id="difference">
     <div class="container">
       <div class="section-head reveal">
-        <p class="eyebrow"><span data-lang-en>Positioning</span><span data-lang-zh>市場差異化定位</span></p>
-        <h2 data-lang-en>Where Gjallar sits alongside scanners, pentesting, and compliance tools.</h2>
-        <h2 data-lang-zh>不重造單點掃描器或模型排行榜——專注補齊「修補預演與控制有效性證據」。</h2>
+        <p class="eyebrow"><span data-lang-en>Compared</span><span data-lang-zh>工具比較</span></p>
+        <h2 data-lang-en>How is this different from an attack-path tool?</h2>
+        <h2 data-lang-zh>跟攻擊路徑工具差在哪？</h2>
+        <p class="section-lede" data-lang-en>
+          Attack-path tools such as BloodHound map the routes that already exist. Gjallar is built around the moment a route is created or removed: a permission change. It shows what the change opens or closes, recommends an answer, and proves that answer by running the attack and the normal job. We expect to work alongside those tools, not replace them—we plan to import their data into our map.
+        </p>
+        <p class="section-lede" data-lang-zh>
+          BloodHound 這類攻擊路徑工具，畫的是環境裡已經存在的路線。Gjallar 則圍繞路線被建立或移除的那一刻：權限變更。它顯示變更會打通或切斷什麼、建議怎麼回覆，再靠實際執行攻擊與日常工作來證明。我們預期與這些工具並行，而不是取而代之——我們打算把它們的資料匯入自己的地圖。
+        </p>
       </div>
-      <div class="grid grid-3">
-        <div class="card card-lift reveal" style="--d:0">
-          <p class="card-kicker"><span data-lang-en>Static Scanners &amp; GRC</span><span data-lang-zh>靜態掃描與合規盤點工具</span></p>
-          <h3 data-lang-en>Prove a setting exists</h3>
-          <h3 data-lang-zh>證明「設定存在」</h3>
-          <p data-lang-en>Tools like secret scanners, single-policy analyzers, and GRC platforms check individual configs, but rarely prove whether chained permissions are severed or whether a fix breaks deploys.</p>
-          <p data-lang-zh>密鑰掃描、單一政策檢查與合規自動化平台擅長盤點單點設定，但難以驗證跨平面組合路徑是否真正被阻斷，或收權後是否影響正常發版。</p>
-        </div>
-        <div class="card card-lift reveal" style="--d:1">
-          <p class="card-kicker"><span data-lang-en>Autonomous Pentesting</span><span data-lang-zh>自動化滲透測試服務</span></p>
-          <h3 data-lang-en>Discover live exposures</h3>
-          <h3 data-lang-zh>聚焦「廣度弱點發現」</h3>
-          <p data-lang-en>Broad offensive discovery across live networks is valuable. Gjallar focuses on a tighter governance loop: linking specific CI/IAM/AD changes to pre-fix simulation, deploy regression, and SoD approvals.</p>
-          <p data-lang-zh>自動化滲透平台強於廣泛探索現網弱點；Gjallar 則聚焦於將「特定權限與部署變更 → 沙箱修補預演與正常發版回歸 → 雙人簽核紀錄」連成可重複執行的治理閉環。</p>
-        </div>
-        <div class="card card-lift comparison-focus reveal" style="--d:2">
-          <p class="card-kicker"><span data-lang-en>Gjallar</span><span data-lang-zh>Gjallar 的核心位置</span></p>
-          <h3 data-lang-en>Verify controls &amp; safe fixes</h3>
-          <h3 data-lang-zh>驗證「控制有效且修補安全」</h3>
-          <p data-lang-en>Replay the exact isolated baseline whenever models, grants, or policies change—confirming the attack fails, normal workflows pass, and every claim maps to out-of-band evidence.</p>
-          <p data-lang-zh>每當模型、規則或系統授權異動時，在相同隔離基線重跑對照演練——確認攻擊失敗、正常作業通過，且每一句結論皆能回溯至帶外查核紀錄。</p>
-        </div>
+
+      <div class="table-wrap compare-wrap reveal">
+        <table class="compare">
+          <thead>
+            <tr>
+              <th><span data-lang-en>Tool category</span><span data-lang-zh>工具類別</span></th>
+              <th><span data-lang-en>What it is built to answer</span><span data-lang-zh>它原本是為了回答什麼</span></th>
+              <th><span data-lang-en>Where Gjallar takes a different angle</span><span data-lang-zh>Gjallar 切入的角度哪裡不同</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Tool category">
+                <span data-lang-en>Attack-path management</span><span data-lang-zh>攻擊路徑管理</span>
+                <em data-lang-en>Examples: BloodHound Enterprise, XM Cyber, attack-path modules in cloud security platforms, open-source permission-graph tools</em>
+                <em data-lang-zh>例如：BloodHound Enterprise、XM Cyber、雲端安全平台內建的攻擊路徑模組、開源的權限圖分析工具</em>
+              </td>
+              <td data-label="What it is built to answer" data-label-zh="它原本是為了回答什麼"><span data-lang-en>Which attack paths exist in my environment now, and which choke points remove the most?</span><span data-lang-zh>目前環境裡有哪些攻擊路徑？切在哪一點，可以一次移除最多？</span></td>
+              <td data-label="Where Gjallar takes a different angle" data-label-zh="Gjallar 切入的角度哪裡不同"><span data-lang-en>Gjallar starts from one pending change and its ticket, and ends with the attack and the normal job actually run.</span><span data-lang-zh>Gjallar 從一件待審的變更與它的工單出發，以實際執行攻擊與日常工作收尾。</span></td>
+            </tr>
+            <tr>
+              <td data-label="Tool category">
+                <span data-lang-en>Cloud policy checks</span><span data-lang-zh>雲端權限政策檢查</span>
+                <em data-lang-en>Example: AWS IAM Access Analyzer</em>
+                <em data-lang-zh>例如：AWS IAM Access Analyzer</em>
+              </td>
+              <td data-label="What it is built to answer" data-label-zh="它原本是為了回答什麼"><span data-lang-en>Does this policy grant access that was never intended?</span><span data-lang-zh>這條政策，會不會給出原本不打算給的存取權？</span></td>
+              <td data-label="Where Gjallar takes a different angle" data-label-zh="Gjallar 切入的角度哪裡不同"><span data-lang-en>Gjallar looks at the whole route a change opens or cuts, applies the same method to Windows AD (tested separately), and rehearses the fix together with the release pipeline.</span><span data-lang-zh>Gjallar 看的是一次變更會打通或切斷的整條路線；同一套方法也用在 Windows AD（分開測試），而且修補會先和發版流程一起預演。</span></td>
+            </tr>
+            <tr>
+              <td data-label="Tool category">
+                <span data-lang-en>Breach and attack simulation</span><span data-lang-zh>入侵與攻擊模擬</span>
+                <em data-lang-en>Examples: Pentera, NodeZero</em>
+                <em data-lang-zh>例如：Pentera、NodeZero</em>
+              </td>
+              <td data-label="What it is built to answer" data-label-zh="它原本是為了回答什麼"><span data-lang-en>Can a known attack technique succeed in my live environment today?</span><span data-lang-zh>已知的攻擊手法，現在在我的正式環境裡行得通嗎？</span></td>
+              <td data-label="Where Gjallar takes a different angle" data-label-zh="Gjallar 切入的角度哪裡不同"><span data-lang-en>Gjallar answers before the change lands, and confirms afterwards that legitimate work still completes.</span><span data-lang-zh>Gjallar 在變更落地之前就先回答，並在事後確認合法的工作仍能完成。</span></td>
+            </tr>
+            <tr>
+              <td data-label="Tool category">
+                <span data-lang-en>Compliance automation</span><span data-lang-zh>合規自動化</span>
+                <em data-lang-en>Example: Vanta</em>
+                <em data-lang-zh>例如：Vanta</em>
+              </td>
+              <td data-label="What it is built to answer" data-label-zh="它原本是為了回答什麼"><span data-lang-en>Is each control configured, and is the evidence collected?</span><span data-lang-zh>每一項控制措施設定了嗎？證據收集齊了嗎？</span></td>
+              <td data-label="Where Gjallar takes a different angle" data-label-zh="Gjallar 切入的角度哪裡不同"><span data-lang-en>Gjallar tests whether the control actually stops the attack—evidence of effectiveness, not only of configuration.</span><span data-lang-zh>Gjallar 測的是控制措施擋不擋得住攻擊——證明的是有效性，而不只是設定存在。</span></td>
+            </tr>
+            <tr class="us">
+              <td data-label="Tool category">
+                <span data-lang-en>Gjallar</span><span data-lang-zh>Gjallar</span>
+                <em data-lang-en>Research prototype</em>
+                <em data-lang-zh>研究原型</em>
+              </td>
+              <td data-label="What it is built to answer" data-label-zh="它原本是為了回答什麼"><span data-lang-en>Is this permission change safe to approve—and can we prove it?</span><span data-lang-zh>這次權限變更，核准了安全嗎？能證明嗎？</span></td>
+              <td data-label="Where Gjallar takes a different angle" data-label-zh="Gjallar 切入的角度哪裡不同"><span data-lang-en>Lab-only so far, and not yet benchmarked against any of the tools above. That comparison is part of what a first pilot would produce.</span><span data-lang-zh>目前只在實驗室，也還沒和上列任何工具做過並排比較。那份比較，是第一次試辦要產出的內容之一。</span></td>
+            </tr>
+          </tbody>
+        </table>
       </div>
+
+      <p class="disclosure reveal" data-lang-en>
+        <strong>A fair word about the tools above:</strong> the product names are examples of each category and belong to their owners. We have not benchmarked Gjallar against any of them, and we are not claiming they cannot do this. The difference we intend to prove is narrow: a decision on one specific change, backed by a test that was actually run.
+      </p>
+      <p class="disclosure reveal" data-lang-zh>
+        <strong>對上面這些工具，說句公道話：</strong>列出的產品名稱只是各類別的例子，商標歸其所有者。我們尚未把 Gjallar 與其中任何一項做過並排比較，也不宣稱它們做不到。我們想證明的差異其實很窄：針對一次特定變更做出決策，並以實際跑過的測試為證。
+      </p>
     </div>
   </section>
 
@@ -753,8 +946,10 @@
   <section class="section" id="team">
     <div class="container">
       <div class="section-head reveal">
-        <p class="eyebrow"><span data-lang-en>Team &amp; Ecosystem</span><span data-lang-zh>核心團隊與新創生態系</span></p>
+        <p class="eyebrow"><span data-lang-en>Team</span><span data-lang-zh>團隊</span></p>
         <h2>Marshorn Technologies Co., Ltd.</h2>
+        <p class="section-lede" data-lang-en>Two builders and one external advisor. A small team is one reason the scope is narrow.</p>
+        <p class="section-lede" data-lang-zh>兩位建造者，加上一位外部顧問。團隊小，也是我們把範圍收窄的原因之一。</p>
       </div>
 
       <div class="grid team-grid">
@@ -765,8 +960,14 @@
             <span data-lang-en>Founder &amp; Head of Product and Technology</span>
             <span data-lang-zh>創辦人暨產品與技術負責人</span>
           </p>
-          <p data-lang-en>Cross-domain software engineering background; holds CRTO and CRTL certifications. Leads Gjallar’s dual-agent evaluation loop, Windows AD lab, cross-plane permission-topology engine (<code>Defender Suite</code>), and design-partner pilots.</p>
-          <p data-lang-zh>具跨領域軟體開發經驗並取得 CRTO、CRTL 等攻防認證。主導雙代理評估迴圈、Windows AD 實驗環境、跨平面權限拓撲分析引擎與設計夥伴需求對接。</p>
+          <p class="team-creds"><span class="creds">CRTO</span><span class="creds">CRTL</span></p>
+          <ul class="built">
+            <li><span data-lang-en>Decision engine and permission-graph analysis</span><span data-lang-zh>決策引擎與權限圖分析</span></li>
+            <li><span data-lang-en>Windows AD lab and the four-role test loop</span><span data-lang-zh>Windows AD 實驗室與四角色測試迴圈</span></li>
+            <li><span data-lang-en>Cloud sandbox case and its evidence reports</span><span data-lang-zh>雲端沙箱案例與其證據報告</span></li>
+          </ul>
+          <p class="team-bio" data-lang-en>Cross-domain software engineering background. Runs the design-partner conversations.</p>
+          <p class="team-bio" data-lang-zh>具跨領域的軟體開發經驗。負責與設計夥伴的需求訪談。</p>
           <p class="profile-links">
             <a href="mailto:scott.fang@marshorn.com">Email</a>
             <a href="https://github.com/Scottman625" rel="noopener noreferrer">GitHub</a>
@@ -781,8 +982,13 @@
             <span data-lang-en>AI Security Research &amp; Linux Testing</span>
             <span data-lang-zh>AI 資安研究與 Linux 測試協作</span>
           </p>
-          <p data-lang-en>Leads the isolated Linux evaluation track, QEMU virtual machine provisioning, and privilege-escalation scenario packaging; evaluates multi-model execution behavior and expands AI security research (including prompt injection).</p>
-          <p data-lang-zh>負責 Linux 隔離測試軌道、QEMU 虛擬機環境建置與提權場景封裝，協助評估多語言模型於受控環境之表現，並延伸投入 Prompt Injection 等 AI Security 研究。</p>
+          <ul class="built">
+            <li><span data-lang-en>Linux lab: QEMU virtual machines and live SSH runs</span><span data-lang-zh>Linux 實驗室：QEMU 虛擬機與實機 SSH 執行</span></li>
+            <li><span data-lang-en>Privilege-escalation scenarios, packaged and tested</span><span data-lang-zh>提權情境的封裝與測試</span></li>
+            <li><span data-lang-en>Evaluating how different language models behave inside the lab</span><span data-lang-zh>評估不同語言模型在實驗室裡的表現</span></li>
+          </ul>
+          <p class="team-bio" data-lang-en>Next up: prompt-injection research.</p>
+          <p class="team-bio" data-lang-zh>接下來投入：提示注入（Prompt Injection）研究。</p>
           <p class="profile-links">
             <a href="https://github.com/Lin-Chun-Yu" rel="noopener noreferrer">GitHub</a>
             <a href="https://www.linkedin.com/in/%E7%B4%94%E5%AE%87-%E6%9E%97-7705551a2" rel="noopener noreferrer">LinkedIn</a>
@@ -796,21 +1002,16 @@
             <span data-lang-en>External IT Audit &amp; Governance Advisor</span>
             <span data-lang-zh>外部資訊稽核與治理顧問</span>
           </p>
-          <p data-lang-en>External advisor experienced in IT audit and enterprise governance. Reviews validation scenario design, Segregation-of-Duties (<code>SoD</code>) control logic, and structured report alignment with internal-control and audit workflows.</p>
-          <p data-lang-zh>具資訊稽核與企業治理實務經驗。協助檢視驗證場景設計、職能分離（<code>SoD</code>）控管邏輯，以及結構化證據報告與企業內控查核需求之對齊。</p>
+          <ul class="built">
+            <li><span data-lang-en>Reviews the design of validation scenarios</span><span data-lang-zh>審視驗證情境的設計</span></li>
+            <li><span data-lang-en>Checks the two-person approval logic</span><span data-lang-zh>檢查雙人核准（職能分離）的邏輯</span></li>
+            <li><span data-lang-en>Keeps report formats close to internal-control and audit needs</span><span data-lang-zh>讓報告格式貼近內控與稽核的需求</span></li>
+          </ul>
+          <p class="team-bio" data-lang-en>External advisor with hands-on IT audit and governance experience.</p>
+          <p class="team-bio" data-lang-zh>具資訊稽核與企業治理實務經驗的外部顧問。</p>
           <p class="profile-links">
             <a href="https://www.linkedin.com/in/oscaryuh/" rel="noopener noreferrer">LinkedIn</a>
           </p>
-        </div>
-      </div>
-
-      <div class="recognition-bar reveal">
-        <span class="announce-dot" aria-hidden="true"></span>
-        <div>
-          <h3 data-lang-en>NVIDIA Inception Program Member</h3>
-          <h3 data-lang-zh>NVIDIA Inception 新創計畫成員</h3>
-          <p data-lang-en>Marshorn Technologies Co., Ltd. was approved as a member of the NVIDIA Inception program in September 2026 (startup program membership; does not constitute product endorsement).</p>
-          <p data-lang-zh>Marshorn Technologies Co., Ltd. 於 2026 年 9 月通過審核入選 NVIDIA Inception 新創加速計畫（屬新創成員資格，依規範聲明非技術或產品背書）。</p>
         </div>
       </div>
     </div>
@@ -818,35 +1019,74 @@
 
   <!-- ==================== CONTACT ==================== -->
   <section class="section section-alt section-cta" id="contact">
-    <div class="container contact-grid">
-      <div class="reveal">
-        <p class="eyebrow"><span data-lang-en>Contact</span><span data-lang-zh>聯繫與合作</span></p>
-        <h2 data-lang-en>Scoped design-partner pilots &amp; research collaboration.</h2>
-        <h2 data-lang-zh>洽詢固定範圍驗證試辦（Scoped Pilot）與技術合作。</h2>
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow"><span data-lang-en>Pilot</span><span data-lang-zh>試辦</span></p>
+        <h2 data-lang-en>Be our first design partner.</h2>
+        <h2 data-lang-zh>成為我們的第一家設計夥伴。</h2>
         <p class="section-lede" data-lang-en>
-          We are engaging 1–2 design partners (cloud software teams, SIs, or enterprise security/platform units) to model a representative permission &amp; CI/CD deployment slice in an isolated lab and deliver replayable before/after remediation evidence—without requiring production credentials.
+          If your team approves permission changes and has no safe way to test them first, one scoped pilot will show whether Gjallar helps. No customer has run it yet, so you would also be the first to see the real numbers.
         </p>
         <p class="section-lede" data-lang-zh>
-          我們正尋找 1 至 2 家具雲端自動化部署、內部權限治理或 AI 代理驗證需求的設計夥伴（含雲端軟體團隊、系統整合商 SI 與企業資安／平台部門），在不接觸正式機密的前提下於隔離環境進行權限拓撲基線建模與修補前後對照驗證。
+          如果你的團隊負責核准權限變更，卻沒有安全的方式先測試，一次範圍明確的試辦，就能看出 Gjallar 幫不幫得上忙。目前還沒有客戶使用過，所以你也會是第一個看到真實數字的人。
         </p>
-        <a class="btn btn-primary btn-glow" href="mailto:scott.fang@marshorn.com">
-          <span data-lang-en>Email us about a pilot</span><span data-lang-zh>來信洽詢試辦</span>
-        </a>
       </div>
-      <div class="contact-card reveal" style="--d:1">
-        <p>
-          <strong><span data-lang-en>Email</span><span data-lang-zh>聯絡信箱</span></strong>
-          <a href="mailto:scott.fang@marshorn.com">scott.fang@marshorn.com</a>
-        </p>
-        <p>
-          <strong><span data-lang-en>Legal Entity</span><span data-lang-zh>公司主體</span></strong>
-          Marshorn Technologies Co., Ltd.
-        </p>
-        <p>
-          <strong><span data-lang-en>Program &amp; Stage</span><span data-lang-zh>現階段狀態</span></strong>
-          <span data-lang-en>Pre-seed research prototype · NVIDIA Inception Member · Scoped Pilots (no public hosted SaaS yet)</span>
-          <span data-lang-zh>Pre-seed 研究原型 · NVIDIA Inception 計畫成員 · 開放設計夥伴試辦（尚無公開託管 SaaS）</span>
-        </p>
+
+      <div class="grid grid-2 pilot">
+        <div class="card reveal" style="--d:0">
+          <p class="card-kicker"><span data-lang-en>What we ask</span><span data-lang-zh>我們需要什麼</span></p>
+          <ul class="plain-list">
+            <li><span data-lang-en>One permission flow that feels risky to change</span><span data-lang-zh>一條你們覺得「動了會出事」的權限流程</span></li>
+            <li><span data-lang-en>A read-only export of the related permissions</span><span data-lang-zh>相關權限的唯讀匯出資料</span></li>
+            <li><span data-lang-en>About half an hour with whoever approves these changes</span><span data-lang-zh>負責核准這類變更的人，約半小時</span></li>
+          </ul>
+          <p class="card-note" data-lang-en>No production credentials. Nothing installed in your environment.</p>
+          <p class="card-note" data-lang-zh>不需要正式環境的任何帳密，也不會在你們的環境安裝任何東西。</p>
+        </div>
+        <div class="card reveal" style="--d:1">
+          <p class="card-kicker"><span data-lang-en>What you get</span><span data-lang-zh>你會拿到什麼</span></p>
+          <ul class="plain-list">
+            <li><span data-lang-en>A map of where that flow leads today</span><span data-lang-zh>這條流程目前通往哪些地方的路徑圖</span></li>
+            <li><span data-lang-en>A before/after test on an isolated copy</span><span data-lang-zh>在隔離副本上進行的前後對照測試</span></li>
+            <li><span data-lang-en>A report that states what was proven, what was simulated, and what could not be determined</span><span data-lang-zh>一份報告，寫明哪些已被證實、哪些屬於模擬、哪些無法判定</span></li>
+          </ul>
+          <p class="card-note" data-lang-en>False blocks and undecided cases, counted on your case—not estimated.</p>
+          <p class="card-note" data-lang-zh>誤擋與無法判定的件數，都在你們的案例上實際統計，而不是估算。</p>
+        </div>
+      </div>
+
+      <div class="contact-grid">
+        <div class="reveal">
+          <h3 class="subsection-title" style="margin-top:0"><span data-lang-en>What happens next</span><span data-lang-zh>接下來的流程</span></h3>
+          <ol class="steps">
+            <li><span data-lang-en>A 30-minute call, to pick one permission flow.</span><span data-lang-zh>半小時通話，選定一條權限流程。</span></li>
+            <li><span data-lang-en>We build the map from a read-only export, and we agree on a handful of test cases together.</span><span data-lang-zh>我們用唯讀匯出資料建立地圖，再一起議定幾個測試案例。</span></li>
+            <li><span data-lang-en>You receive a before/after report, with every result labelled by evidence level.</span><span data-lang-zh>你收到一份前後對照報告，每一項結果都標明證據層級。</span></li>
+          </ol>
+          <a class="btn btn-primary btn-glow contact-cta" href="mailto:scott.fang@marshorn.com?subject=Gjallar%20pilot%20inquiry&amp;body=Hi%20Scott%2C%0D%0A%0D%0AWe%20approve%20permission%20changes%20for%20(AD%20%2F%20cloud%20IAM%20%2F%20both)%20and%20would%20like%20to%20talk%20about%20a%20pilot.%0D%0A">
+            <span data-lang-en>Email us about a pilot</span><span data-lang-zh>來信洽詢試辦</span>
+          </a>
+        </div>
+        <div class="contact-card reveal" style="--d:1">
+          <p>
+            <strong><span data-lang-en>Email</span><span data-lang-zh>聯絡信箱</span></strong>
+            <a href="mailto:scott.fang@marshorn.com">scott.fang@marshorn.com</a>
+          </p>
+          <p>
+            <strong><span data-lang-en>Legal entity</span><span data-lang-zh>公司主體</span></strong>
+            Marshorn Technologies Co., Ltd.
+          </p>
+          <p>
+            <strong><span data-lang-en>Stage</span><span data-lang-zh>現階段</span></strong>
+            <span data-lang-en>Pre-seed research prototype. No hosted product yet.</span>
+            <span data-lang-zh>Pre-seed 研究原型，尚無託管產品。</span>
+          </p>
+          <p>
+            <strong><span data-lang-en>Programs</span><span data-lang-zh>參與計畫</span></strong>
+            <span data-lang-en>Member of NVIDIA Inception since September 2026—a startup program, not an endorsement.</span>
+            <span data-lang-zh>2026 年 9 月起為 NVIDIA Inception 新創計畫成員——屬計畫成員資格，非背書。</span>
+          </p>
+        </div>
       </div>
     </div>
   </section>
@@ -856,11 +1096,11 @@
 <footer class="site-footer">
   <div class="container footer-inner">
     <span>&copy; <span id="year"></span> Marshorn Technologies Co., Ltd. All rights reserved.</span>
-    <span class="footer-note" data-lang-en>Isolated lab &amp; sandbox environments only. NVIDIA and the NVIDIA logo are trademarks and/or registered trademarks of NVIDIA Corporation in the U.S. and other countries.</span>
-    <span class="footer-note" data-lang-zh>僅於受控隔離環境執行驗證演練，不留存正式環境機密。NVIDIA 為 NVIDIA Corporation 於美國及其他國家之商標或註冊商標。</span>
+    <span class="footer-note" data-lang-en>Isolated lab &amp; sandbox environments only. NVIDIA and the NVIDIA logo are trademarks and/or registered trademarks of NVIDIA Corporation in the U.S. and other countries. Product names mentioned in comparison are trademarks of their respective owners.</span>
+    <span class="footer-note" data-lang-zh>僅於受控隔離環境執行驗證演練。NVIDIA 與 NVIDIA 標誌為 NVIDIA Corporation 於美國及其他國家之商標或註冊商標。比較表中提及的產品名稱，分別為其所有者之商標。</span>
   </div>
 </footer>
 
-<script src="script.js?v=20261129-4"></script>
+<script src="script.js?v=20261203-1"></script>
 </body>
 </html>

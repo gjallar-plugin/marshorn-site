@@ -76,48 +76,61 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Count-up numbers
-  const countEls = Array.from(document.querySelectorAll(".count[data-count]"));
-  const formatCount = (el, value) => {
-    const decimals = Number(el.getAttribute("data-decimals") || 0);
-    el.textContent = value.toFixed(decimals);
-  };
-  const runCount = (el) => {
-    const target = Number(el.getAttribute("data-count"));
-    if (reduceMotion || target === 0) {
-      formatCount(el, target);
-      return;
-    }
-    const duration = 1400;
-    const start = performance.now();
-    const step = (now) => {
-      const t = Math.min(1, (now - start) / duration);
-      const eased = 1 - Math.pow(1 - t, 3);
-      formatCount(el, target * eased);
-      if (t < 1) requestAnimationFrame(step);
-    };
-    requestAnimationFrame(step);
-  };
-
   // Scroll reveal
   const revealEls = Array.from(document.querySelectorAll(".reveal"));
   if (!("IntersectionObserver" in window) || reduceMotion) {
     revealEls.forEach((el) => el.classList.add("in-view"));
-    countEls.forEach((el) => formatCount(el, Number(el.getAttribute("data-count"))));
   } else {
-    countEls.forEach((el) => formatCount(el, 0));
     const revealObserver = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (!entry.isIntersecting) return;
           entry.target.classList.add("in-view");
-          entry.target.querySelectorAll(".count[data-count]").forEach(runCount);
           revealObserver.unobserve(entry.target);
         });
       },
       { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
     );
     revealEls.forEach((el) => revealObserver.observe(el));
+  }
+
+  // Decision demo: one request, several contexts, real engine outputs
+  const demo = document.getElementById("decide-demo");
+  if (demo) {
+    const tabs = Array.from(demo.querySelectorAll(".decide-case"));
+    const panes = Array.from(demo.querySelectorAll(".decide-pane"));
+    const select = (index, moveFocus) => {
+      tabs.forEach((tab, i) => {
+        const active = i === index;
+        tab.classList.toggle("active", active);
+        tab.setAttribute("aria-selected", String(active));
+        tab.setAttribute("tabindex", active ? "0" : "-1");
+        if (active && moveFocus) tab.focus();
+      });
+      panes.forEach((pane, i) => {
+        pane.classList.toggle("active", i === index);
+        if (i === index) {
+          pane.removeAttribute("hidden");
+        } else {
+          pane.setAttribute("hidden", "");
+        }
+      });
+    };
+    tabs.forEach((tab, i) => {
+      tab.addEventListener("click", () => select(i));
+      tab.addEventListener("keydown", (event) => {
+        const last = tabs.length - 1;
+        let target = null;
+        if (event.key === "ArrowDown" || event.key === "ArrowRight") target = (i + 1) % tabs.length;
+        else if (event.key === "ArrowUp" || event.key === "ArrowLeft") target = (i - 1 + tabs.length) % tabs.length;
+        else if (event.key === "Home") target = 0;
+        else if (event.key === "End") target = last;
+        if (target !== null) {
+          event.preventDefault();
+          select(target, true);
+        }
+      });
+    });
   }
 
   // Walkthrough stepper

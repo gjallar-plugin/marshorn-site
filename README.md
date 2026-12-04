@@ -31,6 +31,42 @@ A generated `Gjallar-Pitch-Deck.pdf` may also be in this folder for uploads.
 5. **Team / stage copy** — Company, Product stage, Evidence, and Team sections
    should stay aligned with what is actually frozen vs still unpublished.
 
+## Content rules (December 2026 revision)
+
+`index.html` is bilingual: every English element (`data-lang-en`) has a
+Chinese twin (`data-lang-zh`). Keep both in step. Follow these rules when
+editing the copy:
+
+1. **One main axis: the permission change.** Map → Decide → Prove. Do not
+   re-widen the story to new platforms or products without a reason.
+2. **No engineering metrics in the main copy** (test counts, record counts,
+   token ratios). Describe what runs and label its evidence level:
+   *Live* (real machines), *Sandbox* (local emulator), *Simulation* (model of
+   the lab). Identifiers and the scale benchmark live in the "For engineers"
+   block.
+3. **State the limits next to the claims.** The "What we have not shown yet"
+   cards are part of the page, not an afterthought.
+4. **NVIDIA Inception appears once**, in the contact card, as "Member of
+   NVIDIA Inception". Never "partner", "backed by" or "endorsed by".
+5. **No dates in the roadmap.** Steps start when the previous step's results
+   hold.
+6. **The "Try a decision" panel shows real engine output.** Cases 1–3 are the
+   README example of `gjallar-defender-suite/decide/`; cases 4–5 are variants
+   on the same fixture. If the decision table changes, re-run the engine and
+   update the panel.
+7. **Comparison is fair.** Name other products only as category examples, and
+   keep the "not yet benchmarked" note until a side-by-side test exists.
+8. **Never commit files under `internal/`.** The deploy workflow publishes the
+   whole repository root, so anything tracked becomes public. `internal/` is
+   gitignored for that reason.
+9. **The scale benchmark table is a measurement, not a claim.** Re-run it
+   before changing the numbers:
+   `python scripts/bench_decide.py --manifest ../gjallar-ad-agent-lab/data/topology/topology_lab_ad.json --sizes 5x6,10x5,20x4,50x3,100x2,200x2,300x2,400x2 --out <temp file>`
+   (about two minutes; write the report outside the shared evidence corpus).
+
+`pitch-deck.html` and `Gjallar-Pitch-Deck.pdf` were **not** updated with this
+revision and still carry the November 2026 messaging and numbers.
+
 ## Deploy: GitHub Pages + marshorn.com
 
 A workflow at `.github/workflows/deploy-site.yml` publishes this `site/`
